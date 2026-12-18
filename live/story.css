@@ -46,7 +46,16 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 #profile .role a{color:inherit}
 #profile .role a:hover{color:var(--blue)}
 #profile .introduction{container-type:inline-size;width:100%}
-.interests{margin-top:clamp(28px,4.1svh,40px)}
+.interests{position:relative;margin-top:clamp(28px,4.1svh,40px)}
+.interests li>span{
+ display:inline-block;
+ color:color-mix(in srgb,var(--blue) calc(100% * var(--proximity,0)),currentColor);
+ transition:color .16s ease-out,transform .2s ease-out;
+}
+.focus-areas li>span{transform-origin:left center;--growth:.045}
+@media(prefers-reduced-motion:no-preference){
+ .interests li>span{transform:scale(calc(1 + var(--proximity,0) * var(--growth,.075)))}
+}
 .focus-areas{list-style:none;width:fit-content;padding:0;margin:0;font-size:clamp(21px,1.95vw,27px);line-height:1.38;font-weight:560;letter-spacing:-.027em;text-align:left}
 .focus-areas li{display:flex;align-items:baseline;gap:.49em}
 .focus-areas li::before{content:"";width:.24em;height:.24em;flex:none;align-self:flex-start;margin-top:.59em;background:#6e6e73;border-radius:50%}
