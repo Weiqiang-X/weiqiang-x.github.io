@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Weiqiang Liu (Leo), PhD student at McGill University. Research in physics-informed machine learning and multi-scale cardiovascular simulation.">
+  <meta name="author" content="Weiqiang Liu">
+  <title>Weiqiang Liu (Leo) · Computational biomechanics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="startbootstrap/styles.css" rel="stylesheet">
+  <link href="site.css" rel="stylesheet">
+  <link href="live/story.css" rel="stylesheet">
+  <script defer src="startbootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="startbootstrap/scripts.js"></script>
+  <script defer src="viewers/lib/three-r160.min.js"></script>
+  <script defer src="live/tissue.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="page-top">
+  <a href="#research" class="visually-hidden-focusable skip">Skip to research</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.61 22.21c.57.1.78-.24.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.03-.7.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.14 1.17a10.83 10.83 0 0 1 5.71 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.74.11 3.03.73.8 1.18 1.82 1.18 3.07 0 4.38-2.66 5.35-5.2 5.63.41.36.78 1.05.78 2.11v3.12c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3 6 8.1 6a1.6 1.6 0 0 0 1.8 0L21 6"/></symbol>
+  <symbol id="cap" viewBox="0 0 24 24"><path d="M1 9 12 4l11 5-11 5ZM5 11v6q7 5 14 0v-6M22 10v7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 1h16q3 0 3 3v16q0 3-3 3H4q-3 0-3-3V4q0-3 3-3Zm.45 8h3.1v10.6h-3.1ZM6 4.1a1.86 1.86 0 1 0 0 3.72A1.86 1.86 0 1 0 6 4.1Zm4.1 4.9v10.6h3.1v-5.5c0-3.4 3.9-3.4 3.9 0v5.5h3.15v-6.35c0-5.3-5.3-5.6-7.15-2.82V9Z"/></symbol>
+  </svg>
+  <!-- Adapted from Start Bootstrap Scrolling Nav 5.0.6, MIT -->
+  <nav class="navbar navbar-expand-md navbar-light fixed-top" id="mainNav" aria-label="Main">
+    <div class="container wrap">
+      <a class="navbar-brand" href="#page-top">Weiqiang Liu</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#background">Background</a></li>
+          <li class="nav-item"><a class="nav-link" href="personal.html">Personal</a></li>
+          <li class="nav-item"><a class="nav-link cv" href="assets/Weiqiang-Liu-CV.pdf" target="_blank" rel="noopener" aria-label="Curriculum vitae (PDF)">CV <svg><use href="#ne"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <header id="profile" aria-labelledby="name">
+    <div class="wrap">
+      <img class="portrait" width="800" height="800" src="assets/weiqiang-liu.png" alt="Weiqiang Liu" fetchpriority="high">
+      <div class="introduction">
+        <h1 id="name">Weiqiang Liu <span>(Leo)</span></h1>
+        <p class="role">PhD student in Mechanical Engineering <span>at <a href="https://www.mcgill.ca/mecheng/">McGill University</a></span></p>
+        <div class="interests" role="group" aria-label="Research interests">
+          <ul class="focus-areas">
+            <li>Physics-informed machine learning</li>
+            <li>Multi-scale cardiovascular simulation</li>
+          </ul>
+          <ul class="topics">
+            <li>Image-based modeling</li>
+            <li>Transport in porous media</li>
+            <li>Cardiac mechanics</li>
+            <li><abbr title="Finite element method">FEM</abbr></li>
+            <li>Homogenization</li>
+            <li>Differentiable rendering</li>
+            <li>Elastic registration</li>
+          </ul>
+        </div>
+        <div class="contacts">
+          <a href="mailto:weiqiang.liu@mail.mcgill.ca" title="weiqiang.liu@mail.mcgill.ca"><svg><use href="#mail"/></svg>Email</a>
+          <a href="https://scholar.google.com/citations?user=Nlf059MAAAAJ" target="_blank" rel="noopener"><svg><use href="#cap"/></svg>Google Scholar</a>
+          <a href="https://github.com/Weiqiang-X" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/weiqiang-liu-714574190/" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="research" aria-label="Research">
+      <article id="delivery" aria-labelledby="transport-title">
+        <section id="tissue" class="tint">
+          <div class="wrap split">
+            <div class="copy">
+              <h2 id="transport-title">Multi-scale transport in biological tissues</h2>
+              <ul class="challenges">
+                <li><span><strong>Geometric complexity</strong> across spatial scales</span></li>
+                <li><span><strong>Discontinuous diffusivity</strong> at material interfaces</span></li>
+                <li><span><strong>Nonlinear binding kinetics</strong> on mineral surfaces</span></li>
+              </ul>
+            </div>
+            <figure>
+              <div class="specimen">
+                <div class="object" tabindex="0" role="group" aria-label="Healthy and calcified coronary tissue. Drag or use the arrow keys to rotate. Click or press Space to pause or resume.">
+                  <img src="assets/matrix.webp" width="960" height="960" alt="Healthy coronary media">
+                  <div class="mount"></div>
+                  <canvas class="previous" aria-hidden="true" hidden></canvas>
+                </div>
+                <div class="scale" aria-label="Scale bar, 20 micrometres">20 µm</div>
+                <button type="button" class="restore" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.7 9a8.5 8.5 0 1 1 .8 8"/></svg>
+                  Default view
+                </button>
+              </div>
+              <figcaption>
+                <div class="readout"><strong id="condition">Healthy coronary media</strong></div>
+                <div class="key"><span>Smooth muscle</span><span>Collagen</span><span class="plates">Calcification</span></div>
+                <div class="section-control" hidden>
+                  <label for="depth">Section along fibres</label>
+                  <input type="range" id="depth" min="0" max="80" step="1" value="0" aria-label="Cross-section position along the fibres" aria-valuetext="0 micrometres, full tissue">
+                  <output for="depth">0 µm</output>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="binding" class="showcase" aria-labelledby="binding-title">
+          <header>
+            <h2 id="binding-title">Fast 3D diffusion and binding with <abbr title="Physics-informed radial basis functions">PI-RBF</abbr></h2>
+          </header>
+          <iframe title="Diffusion and binding in healthy and calcified tissue, with unbound particle concentrations compared against FEM" data-src="viewers/results.html"></iframe>
+        </section>
+        <section id="diffusion" class="showcase" aria-labelledby="method-title">
+          <header>
+            <h2 id="method-title">How does PI-RBF work for diffusion?</h2>
+            <p>The concentration at P is a weighted sum of corrected Gaussian radial basis functions.</p>
+          </header>
+          <iframe title="Three Gaussian functions, their tissue corrections and their contributions to the concentration at P" data-src="viewers/diffusion.html?inline"></iframe>
+        </section>
+      </article>
+      <section id="heart" class="showcase tint" aria-labelledby="heart-title">
+        <header>
+          <h2 id="heart-title">Fast inverse cardiac mechanics using PI-RBF</h2>
+          <p>From surface motion to underlying cardiac mechanics</p>
+        </header>
+        <iframe title="Myocardial fibres, RBF centres, the coupled 3D–0D heartbeat and pressure–volume loops" data-src="viewers/heart.html?inline"></iframe>
+      </section>
+      <section id="vascular" class="showcase" aria-labelledby="vascular-title">
+        <header>
+          <h2 id="vascular-title">Stroke risk in sickle cell disease</h2>
+          <p>Simulations suggest that carotid morphology helps explain the higher stroke risk in children.</p>
+        </header>
+        <figure class="carotids">
+          <video playsinline muted loop preload="none" tabindex="0" poster="assets/carotid-poster.jpg" src="assets/carotid.mp4" aria-label="Simulated blood velocity in two carotid arteries. Click or press Space to play or pause."></video>
+          <figcaption class="velocity">Blood velocity <span>0</span><img loading="lazy" alt="Low to high velocity" src="assets/carotid-scale.png">200 cm/s</figcaption>
+        </figure>
+        <p class="credit"><a href="https://doi.org/10.1002/ajh.70184" target="_blank" rel="noopener">Liu et al., <i>American Journal of Hematology</i> (2026) <svg aria-hidden="true"><use href="#ne"/></svg></a> <span>© 2026 Wiley Periodicals LLC</span></p>
+      </section>
+    </section>
+    <section id="publications" class="tint chapter">
+      <div class="wrap">
+        <div class="section-heading"><h2>Selected publications</h2><a class="more" href="https://scholar.google.com/citations?user=Nlf059MAAAAJ" target="_blank" rel="noopener">Google Scholar</a></div>
+        <div class="bibliography">
+          <h3>Journal articles</h3>
+          <details class="record">
+            <summary>
+              <time>2027</time>
+              <span><strong>Therapeutic decoupling of restenosis prevention from impaired vascular healing with regenerative nanovesicle-eluting bioresorbable scaffolds</strong>
+                <span class="venue"><em>Theranostics</em> · 17(1), 524–550 · January 2027</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p>M.-K. Kang, J. W. Kim, Y.-J. Lee, D.-S. Won, G. W. Lee, <strong>Weiqiang Liu</strong>, C.-L. Kim, S.-H. Park, J.-E. Kim, T.-H. Heo, S. J. Eo, G.-J. Jeong, I. Noh, M.-H. Kang, H. Y. Kim, Y. M. Shin, J. B. Lee, M. Park, H.-J. Park, R. Mongrain, H. I. Kim, J.-H. Park and J.-K. Yoon</p>
+              <a href="https://doi.org/10.7150/thno.138957" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details class="record">
+            <summary>
+              <time>2026</time>
+              <span><strong>Vascular geometry drives stroke risk in sickle cell disease</strong>
+                <span class="venue"><em>American Journal of Hematology</em> · 101(3), 477–486</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p><strong>Weiqiang Liu</strong>, C. Kassasseya, L. Papamanolis, K.-A. Nguyen-Peyre, M. Garreau, S. Eckert, G. De Luna et al.</p>
+              <p>As first author, I led the computational modelling, haemodynamic analysis and manuscript preparation.</p>
+              <a href="https://doi.org/10.1002/ajh.70184" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details class="record">
+            <summary>
+              <time>2026</time>
+              <span><strong>Patient-specific digital modeling of portal vein geometry and hemodynamics associated with post-hepatectomy portal vein thrombosis</strong>
+                <span class="venue"><em>Translational Gastroenterology and Hepatology</em> · 11, 137</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p>A. Facque, <strong>Weiqiang Liu</strong>, L. Sala, N. Bou Saleh, P. Bucur, E. Salamé, E. Vibert, I. E. Vignon-Clementel and N. Golse</p>
+              <p>I helped model patient-specific portal vein geometry and 3D flow and interpret the postoperative haemodynamics.</p>
+              <a href="https://doi.org/10.21037/tgh-2026-0146" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details class="record">
+            <summary>
+              <time>2026</time>
+              <span><strong>CADER: CAD-constrained elastic registration for voxel-accurate sparse-view 3D surface reconstruction in minutes</strong>
+                <span class="venue"><em>NDT &amp; E International</em> · 163, 103791</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p>H. Valtchanov, <strong>Weiqiang Liu</strong>, S. Singh, J. Paccoud, A. Al Sheghri, J. Dompierre, C. Desrosiers, N. Piché, V. Brailovski and F. Guibault</p>
+              <p>I contributed to elastic registration and 3D reconstruction using radial basis functions.</p>
+              <a href="https://doi.org/10.1016/j.ndteint.2026.103791" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details class="record">
+            <summary>
+              <time>2024</time>
+              <span><strong>Additive manufacturing of personalized scaffolds for vascular cell studies in large arteries: A case study on carotid arteries in sickle cell disease patients</strong>
+                <span class="venue"><em>Annals of 3D Printed Medicine</em> · 16, 100178</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p>S. Eckert, C. Kassasseya, <strong>Weiqiang Liu</strong>, E. Benichou et al.</p>
+              <p>I contributed to image-based computational modelling of the carotid arteries.</p>
+              <a href="https://doi.org/10.1016/j.stlm.2024.100178" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <h3>Manuscripts and preprints</h3>
+          <details class="record">
+            <summary>
+              <time>2026</time>
+              <span><strong>Mesh-free inverse biventricular mechanics from surface motion using physics-informed radial basis functions</strong>
+                <span class="venue"><em>Computer Methods in Applied Mechanics and Engineering</em> · Under review</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p><strong>Weiqiang Liu</strong>, H. Valtchanov, R. Cecere, F. Guibault and R. Mongrain</p>
+              <p>As first author, I developed and implemented PI-RBF, validated the method, analysed the results and led manuscript preparation.</p>
+            </div>
+          </details>
+          <details class="record">
+            <summary>
+              <time>2026</time>
+              <span><strong>Optimizing view angles for sparse-view 3D reconstruction using elastic registration</strong>
+                <span class="venue"><em>SSRN</em> · Preprint</span>
+              </span>
+            </summary>
+            <div class="citation">
+              <p>S. Singh, H. Valtchanov, <strong>Weiqiang Liu</strong>, V. Brailovski and F. Guibault</p>
+              <a href="https://doi.org/10.2139/ssrn.6329492" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            </div>
+          </details>
+          <details class="conference-archive">
+            <summary><span>Conference proceedings and abstracts</span><span class="count">8</span></summary>
+            <details class="record">
+              <summary>
+                <time>2025</time>
+                <span><strong>In-silico modelling of cerebral vasculopathy risk for children with sickle cell disease</strong>
+                  <span class="venue"><em>Multidisciplinary Biomechanics Journal</em> · 49th Congress of the Société de Biomécanique</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p><strong>Weiqiang Liu</strong>, M. Garreau, L. Papamanolis, C. Kassasseya, K.-A. Nguyen-Peyre, N. Belkeziz, S. Verlhac, P. Bartolucci and I. Vignon-Clementel</p>
+                <a href="https://doi.org/10.46298/mbj.14483" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2025</time>
+                <span><strong>Multi-scale modeling of drug diffusion in cardiovascular collagen networks using physics-informed neural networks</strong>
+                  <span class="venue"><em>CSME–CFDSC–CSR International Congress</em> · Montréal · Abstract 476</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p><strong>Weiqiang Liu</strong>, R. Cecere and R. Mongrain</p>
+                <a href="https://doi.org/10.82417/vvvx-pn82" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2024</time>
+                <span><strong>A new geometric and hemodynamic approach to understand post-operative portal thrombosis development based on in-silico modeling</strong>
+                  <span class="venue"><em>HPB</em> · 26, S28 · Abstract</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p>A. Facque, <strong>Weiqiang Liu</strong>, L. Sala, I. Vignon-Clementel and N. Golse</p>
+                <a href="https://doi.org/10.1016/j.hpb.2024.03.052" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2022</time>
+                <span><strong>Impact of carotid geometry on sickle cell diseases-related cerebral vasculopathy development</strong>
+                  <span class="venue"><em>Blood</em> · 140 (Supplement 1), 7820–7821 · Abstract</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p>K.-A. Nguyen-Peyre, <strong>Weiqiang Liu</strong>, L. Papamanolis, C. Kassasseya, N. Belkeziz et al.</p>
+                <a href="https://doi.org/10.1182/blood-2022-156410" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2020</time>
+                <span><strong>A fully actuated body-mounted robotic assistant for MRI-guided low back pain injection</strong>
+                  <span class="venue"><em>IEEE International Conference on Robotics and Automation (ICRA)</em> · 5495–5501</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p>G. Li, N. A. Patel, <strong>Weiqiang Liu</strong>, D. Wu, K. Sharma, K. Cleary, J. Fritz and I. Iordachita</p>
+                <a href="https://doi.org/10.1109/ICRA40945.2020.9197534" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2019</time>
+                <span><strong>High frequency ultrasound imaging by scanning a single-element transducer</strong>
+                  <span class="venue"><em>IEEE International Ultrasonics Symposium (IUS)</em> · 2376–2379</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p>L. He, <strong>Weiqiang Liu</strong> and D. Wu</p>
+                <a href="https://doi.org/10.1109/ULTSYM.2019.8925897" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2019</time>
+                <span><strong>A novel miniature ultrasonic motor with a screw-coupled stator and rotor for zoom endoscopes</strong>
+                  <span class="venue"><em>Symposium on Piezoelectricity, Acoustic Waves and Device Applications (SPAWDA)</em> · 1–4</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p><strong>Weiqiang Liu</strong>, X.-N. Li, Y.-J. Yang, M. Gong and D.-W. Wu</p>
+                <a href="https://doi.org/10.1109/SPAWDA.2019.8681796" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+            <details class="record">
+              <summary>
+                <time>2019</time>
+                <span><strong>Dynamic characteristic of the stator of the ultrasonic motor using the non-uniform thickness piezoelectric ceramic</strong>
+                  <span class="venue"><em>Symposium on Piezoelectricity, Acoustic Waves and Device Applications (SPAWDA)</em> · 1–4</span>
+                </span>
+              </summary>
+              <div class="citation">
+                <p>Y.-J. Yang, X.-N. Li, <strong>Weiqiang Liu</strong>, M. Gong and D.-W. Wu</p>
+                <a href="https://doi.org/10.1109/SPAWDA.2019.8681836" target="_blank" rel="noopener">View publication <svg aria-hidden="true"><use href="#ne"/></svg></a>
+              </div>
+            </details>
+          </details>
+          <section id="presentations" aria-labelledby="presentations-title">
+            <h3 id="presentations-title">Presentations</h3>
+            <div class="meetings">
+              <div>
+                <h4>Oral presentations</h4>
+                <ul>
+                  <li><time>2026</time><span>World Congress of Biomechanics, Vancouver</span></li>
+                  <li><time>2025</time><span>CSME International Congress, Montréal</span></li>
+                  <li><time>2023</time><span>18th International Symposium on Computer Methods in Biomechanics and Biomedical Engineering (CMBBE), Paris</span></li>
+                  <li><time>2022</time><span>Virtual Physiological Human Conference, Porto</span></li>
+                  <li><time>2022</time><span>LE STUDIUM Cardiovascular Modelling Conference, Tours</span></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Posters</h4>
+                <ul>
+                  <li><time>2025</time><span>Biomedical Engineering Society (BMES) Annual Meeting</span></li>
+                  <li><time>2023</time><span>IP Paris E4H Symposium</span></li>
+                  <li><time>2022</time><span>American Society of Hematology Annual Meeting</span></li>
+                  <li><time>2022</time><span>IP Paris E4H Symposium</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="background" class="chapter">
+      <div class="wrap">
+        <div class="section-heading"><h2>Background</h2><a class="more" href="assets/Weiqiang-Liu-CV.pdf" target="_blank" rel="noopener">View CV</a></div>
+        <div class="timeline credentials">
+          <div>
+            <h3>Education</h3>
+            <!-- Institutional marks from the universities' own materials
+                 https://www.mcgill.ca/visual-identity/sites/all/themes/moriarty/images/logo-red.svg
+                 https://www.polytechnique.edu/presse/kit-media
+                 https://nuaa.edu.cn/_upload/tpl/05/f7/1527/template1527/images/logo_b.png -->
+            <dl class="education">
+              <div>
+                <dt><img src="assets/education/mcgill.svg" width="126" height="33" alt="" loading="lazy">McGill University</dt>
+                <dd>PhD in Mechanical Engineering <span class="study-meta"><time>2023 – present</time> · Canada</span></dd>
+              </div>
+              <div>
+                <dt><img src="assets/education/polytechnique.svg" width="126" height="46" alt="" loading="lazy">École Polytechnique, <span>Institut Polytechnique de Paris</span></dt>
+                <dd>Master’s in Biomechanics and Biomedical Engineering <span class="study-meta"><time>2020 – 2022</time> · France</span></dd>
+              </div>
+              <div>
+                <dt><img src="assets/education/nuaa-wide.png" width="330" height="92" alt="" loading="lazy">Nanjing University of Aeronautics and Astronautics</dt>
+                <dd>Bachelor’s in Aerospace Engineering <span class="study-meta"><time>2015 – 2019</time> · China</span></dd>
+              </div>
+            </dl>
+          </div>
+          <div>
+            <h3>Research and industry</h3>
+            <!-- Comet and SIMBIOTX marks from the sites linked below. -->
+            <dl class="positions">
+              <div class="text-only">
+                <dt>Bombardier / Concordia University</dt>
+                <dd>Part-time research assistant in hyperelastic material characterization and FEM simulations<time>November 2026 – present</time></dd>
+              </div>
+              <div>
+                <dt><img src="assets/education/mcgill.svg" width="126" height="33" alt="" loading="lazy">McGill University</dt>
+                <dd>Doctoral research in computational biomechanics<time>September 2023 – present</time></dd>
+              </div>
+              <div>
+                <dt><a href="https://comet.tech/careers/locations/montreal" target="_blank" rel="noopener"><img src="assets/education/comet.webp" width="112" height="28" alt="" loading="lazy">Comet Technologies Canada <svg aria-hidden="true"><use href="#ne"/></svg></a></dt>
+                <dd>Internship in elastic registration for industrial CT<time>January – August 2025</time></dd>
+              </div>
+              <div>
+                <dt><a href="https://team.inria.fr/simbiotx/" target="_blank" rel="noopener"><img class="emblem" src="assets/education/simbiotx.png" width="54" height="54" alt="" loading="lazy">SIMBIOTX, Inria Saclay <svg aria-hidden="true"><use href="#ne"/></svg></a></dt>
+                <dd>Research assistant in cardiovascular modelling<time>April 2021 – August 2023</time></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="tint">
+    <div class="wrap"><span>© 2026 Weiqiang Liu</span><a href="mailto:weiqiang.liu@mail.mcgill.ca">weiqiang.liu@mail.mcgill.ca</a><a href="#page-top">Back to top <svg><use href="#up"/></svg></a></div>
+  </footer>
+</body>
+</html>

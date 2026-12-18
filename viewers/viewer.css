@@ -1,0 +1,250 @@
+/* Shared type, controls and spacing for the four scientific viewers.
+   Model geometry, data colours and plotting rules belong to each viewer. */
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: var(--font);
+  --serif: var(--font);
+  --mono: var(--font);
+  --bg: #fff;
+  --page: #fff;
+  --panel: #f5f5f7;
+  --stage: #f5f5f7;
+  --ink: #1d1d1f;
+  --muted: #646469;
+  --ink2: #56565b;
+  --sub: var(--ink2);
+  --rule: #e5e5e8;
+  --line: var(--rule);
+  --rule2: #d2d2d7;
+  --grid: #e8e8ed;
+  --accent: #0071e3;
+  --link: #06c;
+  --gutter: clamp(16px, 2.35vw, 40px);
+}
+body, button, select, .gradient em, .part, .rhead h2, .card h3 b {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+body { font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+a { color: var(--link); text-underline-offset: 2px }
+h1, .diffusion h2 {
+  margin: 0;
+  font: 600 clamp(19px, 1.75vw, 26px)/1.2 var(--font);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.ttl p, .binding .sub, .tissue .lede {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.tissue .lede { margin: 0 }
+h2, .view-head strong, .subhead, .acc-title, .chart .ttl {
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+input[type="range"], .switch input, input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+input[type="checkbox"] { width: 15px; height: 15px; margin: 0 }
+button, #mode, select {
+  border-radius: 20px;
+  border-color: var(--rule2);
+  font-weight: 500;
+  transition: background-color .16s, border-color .16s, color .16s;
+}
+#mode, #fs, .tbtn { color: var(--link); background: #fff; font-size: 13px }
+#mode:hover, #fs:hover, .tbtn:hover, .tbtn[aria-pressed="true"] {
+  color: var(--link);
+  border-color: #b1d5fc;
+  background: #e9f3ff;
+}
+#play {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--accent);
+  color: #fff;
+}
+#play:hover { background: var(--link) }
+#play svg { fill: currentColor }
+:focus-visible, button:focus-visible, #slice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.seg {
+  padding: 3px;
+  gap: 2px;
+  border: none;
+  border-radius: 20px;
+  background: #eaeaec;
+  overflow: visible;
+}
+.seg button, .tgroup .seg button {
+  padding: 6px 11px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ink2);
+}
+.seg button:hover { background: #ffffff90 }
+.seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0002;
+}
+.legend, .acc-key, .key, .stepline { color: var(--muted); font-size: 13px }
+.legend i, .swatch, .acc-key .chip, .vtag .chip { border-radius: 3px }
+.tip, #tip, .vlabel, #tpill {
+  border-color: var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #0000000a;
+}
+
+/* Tissue and the radial basis decomposition */
+body.tissue { padding: 20px var(--gutter) 40px }
+.tissue .wrap { max-width: 1480px; gap: 20px }
+.tissue .seg button { padding-inline: 15px; font-size: 13px }
+.tissue .controls label { font-size: 13px; gap: 7px; cursor: pointer }
+.tissue .stage, .section-box, .tablewrap { border-radius: 14px }
+.tissue section + section { padding-top: 8px }
+.tissue h2 { font-size: 19px }
+.tissue .tablewrap { background: #fff }
+.tissue thead { background: var(--panel) }
+.tissue ul.plain { line-height: 1.65; color: var(--ink2); gap: 12px }
+.tissue ul.plain li { max-width: 90ch }
+.tissue li strong { color: var(--ink) }
+.diffusion h2 b { font-weight: 500; color: var(--muted) }
+.diffusion .intro { font-size: 13px }
+#clock, #percent, .tick:nth-of-type(3) { color: var(--link) }
+#rail { background: #dedee3 }
+#done, #done::after { background: var(--accent) }
+#phase { font-size: 14px }
+#slice { outline-color: var(--rule2) }
+#bar { border-radius: 6px }
+.switch, .tick { font-size: 13px }
+
+/* Carrier comparison */
+.binding header, .binding main { padding-inline: var(--gutter) }
+.binding header { padding-block: 18px 12px; align-items: center; border-bottom: 0 }
+.badge { border: none; background: var(--panel); border-radius: 12px; padding: 8px 12px }
+.badge:empty { display: none }
+.binding #stage, .binding #acc, .binding .card, .transport, .charts { border-radius: 14px }
+.binding .card, .transport { background: var(--panel); border: none }
+.binding #acc, .charts { background: #fff }
+.binding .controls { align-items: stretch }
+.binding .row { grid-template-columns: min(112px, 31%) minmax(0, 1fr) }
+.binding h2, .binding .card h2 {
+  font-size: 15px;
+  text-transform: none;
+  color: var(--ink);
+  letter-spacing: -.02em;
+}
+.binding .acc-key { font-size: 12px }
+.binding .acc-title, .binding .chart .ttl { font-size: 13px }
+.binding .seg button { flex: auto }
+.binding #scale button { padding-inline: 6px }
+.transport { gap: 8px; padding: 10px }
+.tgroup { padding: 0; border: none }
+.tread { min-width: 68px; font-size: 14px; font-weight: 500 }
+.stepline { gap: 4px 14px; font-size: 12px }
+#tpill .t { font-weight: 600 }
+@media (min-width: 881px) {
+  .binding main { padding-top: 4px }
+  .binding #stage { min-height: 340px; height: clamp(340px, calc(100vh - 276px), 680px) }
+}
+@media (max-width: 880px) {
+  .binding header { align-items: stretch; gap: 12px; padding-bottom: 0 }
+}
+
+/* Heart and pressure–volume loops */
+.heart .outer { padding: 0 }
+.heart .panel { padding: 20px var(--gutter); gap: 18px 32px }
+.heart .rhead { gap: 5px 12px }
+.heart .legend { gap: 4px 14px }
+.heart .sb .f { background: #a3a3a9 }
+.heart .sb .r { background: var(--accent) }
+.heart .sb span { height: 11px; border-radius: 6px }
+.heart .card h3 { gap: 4px 8px }
+.heart .card h3 span { font-size: 13px }
+.heart .card h3 b { letter-spacing: -.04em }
+.heart .time { color: var(--ink); font-weight: 500 }
+@container (min-width: 920px) {
+  .heart .panel { height: clamp(592px, 100vh, 960px) }
+  .heart .right { padding-top: 0 }
+  .heart .sa { gap: 16px }
+}
+@container (min-width: 920px) and (max-width: 1110px) {
+  .heart .panel { grid-template-columns: 1.2fr 1fr; gap: 12px 20px }
+  .heart .ar { grid-template-columns: 6.5em 1fr 3.5em; font-size: 12px; gap: 4px }
+  .heart .ar em { font-size: 12px }
+}
+
+@media (max-width: 1000px) {
+  .diffusion .intro, .switch, .tick, .key { font-size: 12px }
+  .diffusion .panel h2 { font-size: 1.85vw }
+}
+@media (min-width: 736px) and (max-width: 1000px) {
+  .diffusion #control { gap: 9px; flex-wrap: nowrap }
+  .diffusion #region { min-width: 0 }
+  .diffusion #mode { font-size: 12px; padding-inline: 9px }
+  .diffusion #phase { min-width: 64px; font-size: 13px }
+  .binding #stage[data-info="min"] { min-height: 320px; height: clamp(320px, calc(100vh - 286px), 550px) }
+}
+@media (max-width: 735px) {
+  .diffusion .panel h2 { font-size: clamp(12px, 3.4vw, 18px) }
+  .diffusion .panel:last-child .map { max-width: min(35vh, 310px) }
+  .diffusion .intro, .key, .tick, .switch { font-size: 11px }
+  .diffusion main { display: flex; flex-direction: column }
+  .diffusion #control { gap: 6px; padding-inline: 0; margin-top: 12px }
+  .diffusion #summary { order: 3; margin-top: 4px }
+  .diffusion #mode { padding: 6px 9px }
+  .tissue .legend { font-size: 12px }
+  .tissue .controls { display: grid; grid-template-columns: auto auto }
+  .tissue .seg { grid-column: 1/-1; justify-self: start }
+  .tissue .controls label { font-size: 12px }
+  .heart .top { gap: 10px }
+  .heart .legend { font-size: 12px; gap: 4px 10px }
+  .heart .legend svg { margin-right: 4px; width: 24px }
+  .heart .ctrl { gap: 8px; padding: 0 }
+  .ttl p, .binding .sub, .tissue .lede { font-size: 13px }
+  .binding .seg button, .tgroup .seg button { padding: 5px 7px; font-size: 12px }
+  .binding .tbtn { font-size: 12px; padding: 0 8px }
+  .binding .badge { font-size: 11px }
+  .binding #stage[data-info="min"] { height: clamp(240px, 68vw, 410px) }
+  .binding .transport, .tgroup { gap: 6px }
+  .binding .row { grid-template-columns: 70px minmax(0,1fr) }
+  .binding .transport {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    padding: 8px;
+  }
+  .transport #time { grid-row: 2; grid-column: 1/4; width: 100%; min-width: 0 }
+  .transport label { grid-row: 1; grid-column: 4; justify-self: end }
+  .transport .tread { grid-row: 2; grid-column: 4 }
+  .transport .tgroup { grid-column: 1/-1 }
+}
+@media (max-width: 359px) {
+  .binding .transport { display: flex }
+  .binding .seg button { padding-inline: 4px }
+  .diffusion #control { grid-template-columns: 36px 1fr 1fr auto; column-gap: 5px }
+  .diffusion #control #mode { padding: 6px; max-width: 96px }
+  .diffusion .panel:not(:last-child) .row { min-height: 2.5em; font-size: 12px; align-items: start }
+  .binding #scale button { padding-inline: 4px }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  button, #mode, select { transition: none }
+}

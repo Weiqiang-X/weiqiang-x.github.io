@@ -1,0 +1,178 @@
+/* Weiqiang Liu · Scrolling Nav customization */
+:root{
+  --ink:#1d1d1f;--gray:#616165;--blue:#06c;--line:#d9d9dd;--tint:#f5f5f7;
+  --nav:62px;--gutter:clamp(24px,6vw,80px);--space:clamp(82px,8.5vw,134px);
+}
+html{scroll-padding-top:var(--nav)}
+body{background:white;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.018em;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none;text-underline-offset:.15em}
+a:hover{color:var(--blue);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0071e3;outline-offset:4px;border-radius:5px}
+a svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none}
+.symbols{position:absolute;width:0;height:0}
+figure,section,h1,h2,h3,p{padding:0;margin:0}
+.wrap{width:calc(100% - 2 * var(--gutter));max-width:1080px;padding:0;margin-inline:auto}
+.tint{background:var(--tint)}
+.skip{position:fixed;top:12px;left:12px;z-index:1040;background:white;padding:8px}
+#mainNav{background:#fffffff0;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #0001;padding:0;min-height:var(--nav)}
+.navbar-brand{font-size:21px;letter-spacing:-.046em;font-weight:670;color:var(--ink);height:var(--nav);display:flex;align-items:center;padding:0}
+.navbar-brand:hover,.nav-link:hover{text-decoration:none}
+.navbar-nav{align-items:center;gap:32px}
+#mainNav .nav-link{color:#46464b;font-size:14px;font-weight:480;letter-spacing:-.015em;padding:8px 0}
+#mainNav .nav-link:is(:hover,.active){color:var(--blue)}
+#mainNav .cv{display:flex;align-items:center;gap:4px;padding:6px 14px;color:white;background:var(--ink);border-radius:50px;font-size:13px;font-weight:550}
+#mainNav .cv:hover{color:white;background:#424245}
+.navbar-toggler{padding:0 4px;border:0;width:36px;height:42px}
+.navbar-toggler:focus{box-shadow:none}
+.navbar-toggler span{display:block;width:20px;height:1.6px;border-radius:3px;background:#252528;transition:transform .25s;margin:5px auto}
+.navbar-toggler[aria-expanded=true] span:first-child{transform:translateY(3.3px) rotate(45deg)}
+.navbar-toggler[aria-expanded=true] span:last-child{transform:translateY(-3.3px) rotate(-45deg)}
+/* Profile */
+#profile{text-align:center;padding:calc(var(--nav) + clamp(46px,6.3vh,82px)) 0 clamp(58px,8vh,96px)}
+.portrait{border-radius:50%;width:clamp(136px,17vh,170px);height:auto;aspect-ratio:1;object-fit:cover;vertical-align:top}
+h1{font-size:clamp(56px,5.35vw,80px);font-weight:660;line-height:1.08;letter-spacing:-.049em;margin:24px 0 12px}
+.role{font-size:clamp(20px,1.55vw,24px);font-weight:530;line-height:1.35;letter-spacing:-.035em}
+.role span{white-space:nowrap}
+.role a{color:inherit}
+.bio{max-width:635px;color:var(--gray);font-size:clamp(17px,1.3vw,20px);line-height:1.48;margin:18px auto 0;text-wrap:balance}
+.contacts{display:flex;justify-content:center;align-items:center;gap:clamp(20px,2.2vw,36px);margin:22px auto 0}
+.contacts a{display:inline-flex;gap:7px;align-items:center;justify-content:center;font-size:15px;font-weight:500;padding:5px 0}
+.contacts svg{width:18px;height:18px}
+.contacts a:nth-child(2) svg{width:21px;height:21px}
+/* Research */
+h2{font-size:clamp(44px,4.35vw,68px);letter-spacing:-.048em;font-weight:640;line-height:1.055;text-wrap:balance}
+.copy p{font-size:clamp(18px,1.38vw,21px);line-height:1.5;letter-spacing:-.023em;color:var(--gray);margin:23px 0 0;text-wrap:pretty}
+.eyebrow{font-size:16px;letter-spacing:-.022em;color:var(--ink);font-weight:620;margin-bottom:18px}
+.eyebrow span{color:var(--gray);font-weight:480}
+.eyebrow span:before{content:"·";margin:0 9px;color:#88888d}
+.more,summary{font-size:17px;line-height:1.35;font-weight:510;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:.45em;padding:9px 0}
+.copy .more,.copy details{margin-top:18px}
+.more:after,summary:after{content:"";width:.48em;height:.48em;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);flex:none}
+.split{display:grid;grid-template-columns:42% 50%;gap:8%;align-items:center}
+figcaption,.credit{color:var(--gray);font-size:14px;line-height:1.5;letter-spacing:-.01em;text-align:center}
+.seg{display:inline-flex;background:#e6e6eb;border-radius:50px;padding:3px;gap:2px;white-space:nowrap}
+.seg button{background:none;border:0;color:var(--ink);font-weight:550;font-size:14px;letter-spacing:-.018em;line-height:1.4;border-radius:40px;padding:8px 18px;transition:background .22s}
+.seg button:hover{background:#fff6}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #0002}
+/* Benchmark */
+#performance,.chapter{padding-block:var(--space)}
+.standalone main{min-height:100dvh;display:grid;align-items:center}
+.standalone #performance{padding-block:55px}
+summary{color:var(--blue);list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{transform:rotate(135deg) translateX(-.13em)}
+details[open] summary:after{transform:rotate(-45deg)}
+details p,.copy details p,details a{font-size:15px;letter-spacing:-.012em;margin:12px 0}
+.benchmark{min-width:0}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.benchmark .seg{background:#f0f0f2}
+#save{display:inline-flex;white-space:nowrap;font-size:14px;gap:6px;align-items:center;font-weight:500}
+#graph{margin:35px 0 16px;font-variant-numeric:tabular-nums}
+#graph svg{display:block;max-width:100%;overflow:visible}
+.benchmark figcaption{text-align:left}
+/* Cardiac and vascular projects */
+.centered{text-align:center;margin-inline:auto}
+.centered p{max-width:725px;margin-inline:auto;text-wrap:balance}
+.cycle{margin:48px auto 0;max-width:1060px}
+
+.cycle figcaption{margin-top:26px}
+#vascular h2{max-width:850px;margin:auto}
+.vascular-figures{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:6%;margin:60px 0 0}
+.vascular-figures video,.vascular-figures img{width:100%;height:auto;display:block}
+.vascular-figures video{aspect-ratio:1606/972}
+.vascular-figures img{cursor:zoom-in}
+.vascular-figures figcaption{margin-top:18px}
+.vascular-figures figcaption a{font-weight:580;white-space:nowrap;margin-right:4px}
+.credit{margin:42px 0 0;font-size:12px}
+/* Bibliography and CV */
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}
+.section-heading h2{font-size:clamp(38px,3.7vw,54px)}
+.papers{list-style:none;margin:0;padding:0}
+.papers li{border-top:1px solid var(--line)}
+.papers .submitted,.papers a{display:grid;grid-template-columns:100px 1fr 25px;gap:24px;padding:30px 0;color:inherit}
+.papers li:last-child a{padding-bottom:0}
+.papers h3,.timeline h3{font-size:clamp(19px,1.58vw,24px);letter-spacing:-.035em;line-height:1.32;font-weight:610;text-wrap:pretty}
+.papers p{margin-top:10px;color:var(--gray);line-height:1.6;font-size:16px}
+.papers strong{font-weight:600;color:var(--ink)}
+.papers time{font-size:18px;color:var(--gray);font-variant-numeric:tabular-nums}
+.papers svg{margin-top:2px;width:21px;height:21px}
+.papers a:hover{text-decoration:none}
+.papers a:hover h3,.papers a:hover svg{color:var(--blue)}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:9%}
+.timeline h3{padding-top:28px;border-top:1px solid var(--line)}
+.timeline dl{margin:0}
+.timeline dt{font-size:17px;font-weight:600;line-height:1.4;margin-top:26px}
+.timeline dd{color:var(--gray);margin:5px 0 0;line-height:1.45;font-size:16px}
+.timeline time{display:block;font-size:14px;margin-top:5px}
+footer .wrap{padding-block:36px;display:flex;gap:24px;align-items:center;justify-content:space-between;color:var(--gray);font-size:14px}
+footer a{color:inherit}
+@media(max-width:980px){
+  .split{grid-template-columns:44% 52%;gap:4%}
+  .seg button{padding:8px 14px}
+  .eyebrow{font-size:14px}
+  .timeline{gap:6%}
+}
+@media(max-width:849px){
+  :root{--space:76px}
+  .split{display:flex;flex-direction:column;gap:30px;max-width:620px;margin:auto}
+  .copy{text-align:center}
+  .copy p{text-wrap:balance;margin-top:18px}
+  .copy .more,.copy details{margin-top:12px}
+  .copy h2 br{display:none}
+  
+  .benchmark{width:100%;max-width:510px}
+  .papers .submitted,.papers a{grid-template-columns:60px 1fr 22px;gap:15px}
+  .vascular-figures{grid-template-columns:1fr;gap:58px;max-width:560px;margin:45px auto 0}
+  .cycle{margin-top:28px}
+}
+@media(max-width:767px){
+  :root{--nav:54px}
+  .navbar-brand{font-size:19px}
+  .navbar-nav{align-items:start;gap:8px;padding:12px 0 30px}
+  #mainNav .nav-link{font-size:18px}
+  #mainNav .cv{font-size:15px;margin-top:6px}
+  .role span{display:block}
+  .bio{max-width:510px}
+  .timeline{grid-template-columns:1fr;gap:38px}
+  footer .wrap{flex-wrap:wrap;gap:12px}
+}
+@media(max-width:600px){
+  :root{--space:62px}
+  #profile{padding-top:calc(var(--nav) + 42px);padding-bottom:48px}
+  .portrait{width:124px}
+  h1{font-size:clamp(39px,11.1vw,56px);margin:22px 0 12px}
+  .role{font-size:clamp(16px,4.55vw,20px);line-height:1.45}
+  .bio{font-size:16px;letter-spacing:-.015em;margin-top:16px;text-wrap:pretty;max-width:435px}
+  .contacts{gap:18px;margin-top:22px;max-width:370px;justify-content:space-between}
+  .contacts a{flex-direction:column;gap:5px;font-size:12px;white-space:nowrap}
+  .contacts svg{width:21px;height:21px}
+  .contacts a:nth-child(2) svg{width:24px}
+  h2,.section-heading h2{font-size:clamp(34px,9.5vw,44px)}
+  .eyebrow{font-size:14px;margin-bottom:13px}
+  .copy p{font-size:17px;text-wrap:pretty}
+  .more,summary{font-size:16px}
+  .chart-top{gap:8px}
+  #graph{margin:25px 0 14px}
+  .cycle figcaption{font-size:13px}
+  .section-heading{align-items:start;flex-direction:column;gap:8px;margin-bottom:17px}
+  .papers .submitted,.papers a{grid-template-columns:1fr 22px;gap:8px 0;padding:24px 0}
+  .papers div{grid-column:1/-1}
+  .papers time,.papers p{font-size:15px}
+  .papers svg{grid-area:1/2;width:18px;height:18px;color:var(--blue)}
+  footer .wrap{font-size:13px}
+  footer .wrap a[href^=mailto]{order:1;flex-basis:100%}
+}
+@media(max-width:400px){
+  :root{--gutter:20px}
+  .seg button{font-size:13px;padding-inline:12px}
+  #save{font-size:13px}
+  .contacts{gap:7px}
+  .contacts a{font-size:11.5px}
+  .eyebrow{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important;animation:none!important}
+}
+
+
+

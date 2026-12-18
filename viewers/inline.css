@@ -1,0 +1,134 @@
+/* These two presentation figures also run on their own. The inline variant
+   leaves the page heading and the vertical scrollbar to the host document. */
+html.embedded,html.embedded body {overflow:hidden}
+.embedded .diffusion main{width:100%;max-width:1420px;margin:0 auto;padding:10px 6px}
+.embedded .diffusion .stage{touch-action:pan-y pinch-zoom}
+.embedded .diffusion .stage,.embedded .diffusion .map{max-width:min(445px,calc(100vh - 300px))}
+.embedded .diffusion #summary{margin:14px 1.5% 0;padding:14px 0}
+.embedded .diffusion #control{display:flex;flex-wrap:nowrap;margin:0 1.5%;padding-top:13px}
+.embedded .diffusion #region{min-width:0;flex:1}
+.embedded .diffusion #slice{cursor:default}
+.embedded .diffusion .panel{gap:8px}
+.embedded .diffusion .key{font-size:clamp(12px,1vw,15px)}
+.embedded .diffusion .intro{font-size:clamp(12px,1.1vw,16px)}
+.embedded .diffusion #triptych{gap:1.6%}
+.embedded .diffusion .panel h2{font-size:clamp(16px,1.75vw,25px)}
+.embedded .diffusion .math{width:clamp(300px,41vw,592px)}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.embedded:has(.heart){color-scheme:light}
+.embedded .heart{--page:#f5f5f7;--panel:#e7e7ec;--bg:#f5f5f7;--ink:#1d1d1f;--ink2:#525257;--grid:#dadade;--wall:#d6cfca}
+.embedded .heart .outer{padding:0}
+.embedded .heart .panel{padding:8px;gap:10px 2.2vw;position:relative}
+.embedded .heart .top{display:none}
+.embedded .heart .pwrap{max-width:none}
+.embedded .heart .rhead h2{font-size:clamp(16px,1.45vw,22px);letter-spacing:-.035em}
+.embedded .heart .rhead{gap:3px 10px}
+.embedded .heart #play{min-width:36px;min-height:36px;width:36px;height:36px;padding:0;background:#0071e3;border:0;border-radius:50%;color:white}
+.embedded .heart #ptxt{display:none}
+.embedded .heart input[type=range]{accent-color:#0071e3}
+.embedded .heart figure{margin:0}
+.embedded .heart .key b{letter-spacing:-.04em}
+.embedded .heart .key p{white-space:normal;text-wrap:pretty}
+@container (min-width:920px){
+ .embedded .heart .panel{grid-template-areas:"model left right";grid-template-rows:minmax(0,1fr);height:100vh;grid-template-columns:minmax(0,.62fr) minmax(0,1.25fr) minmax(0,.95fr)}
+ .embedded .heart .right{gap:clamp(10px,2.5vh,26px)}
+ .embedded .heart .sa{grid-template-columns:1.1fr 1fr;gap:8px;padding-top:clamp(10px,2.6vh,24px)}
+ .embedded .heart .pic .dr{aspect-ratio:auto}
+}
+@media(min-width:920px) and (max-width:1130px){
+ .embedded .heart .hx,.embedded .heart .io,.embedded .heart .key p{font-size:12px}
+ .embedded .heart .key b{font-size:22px}
+}
+@media(max-width:919px){
+ .embedded .heart .panel{gap:27px;padding:6px 8px 12px;max-width:660px;margin:auto}
+ .embedded .heart .cbox{width:100%;max-width:570px;margin:auto;position:relative}
+ .embedded .heart .circ{position:absolute;inset:0;margin:auto}
+ .embedded .heart .cscroll{overflow:hidden}
+ .embedded .heart .right{gap:17px}
+ .embedded .heart figure>svg{height:clamp(215px,48vw,320px)}
+ .embedded .heart .sa{gap:18px;grid-template-columns:1.16fr 1fr}
+ .embedded .heart .io{display:flex;justify-content:center;flex-wrap:wrap}
+ .embedded .heart .rhead{justify-content:center}
+ .embedded .heart .key b{font-size:clamp(20px,4.5vw,26px)}
+}
+@media(max-width:520px){
+ .embedded .heart .ctrl{gap:8px}
+ .embedded .heart .panel{gap:22px}
+ .embedded .heart .key p,.embedded .heart .io,.embedded .heart .hx{font-size:11.5px}
+ .embedded .heart .model{gap:12px}
+ .embedded .heart .model .rhead h2{font-size:clamp(12px,3.75vw,15px)}
+ .embedded .heart .model .rhead{min-height:37px;align-content:center}
+ .embedded .heart .io{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px}
+}
+@media(max-width:735px){
+ .embedded .diffusion main{padding-inline:8px}
+ .embedded .diffusion #triptych{gap:17px 2%}
+ .embedded .diffusion .panel h2{font-size:clamp(12px,3.34vw,18px)}
+ .embedded .diffusion .stage,.embedded .diffusion .map{max-width:100%}
+ .embedded .diffusion .panel:last-child .map{max-width:min(66vw,320px)}
+ .embedded .diffusion .math{width:min(100%,460px)}
+ .embedded .diffusion .intro,.embedded .diffusion .key{font-size:clamp(10.5px,2.95vw,13px)}
+ .embedded .diffusion #control{padding:10px 0 4px;gap:8px;margin:9px 0 0}
+ .embedded .diffusion #region{margin-inline:12px}
+ .embedded .diffusion .tick{display:block}
+ .embedded .diffusion #summary{margin-inline:0;padding:12px 0 1px}
+ .embedded .diffusion .panel .row,.embedded .diffusion .intro{padding:0}
+ .embedded .diffusion .panel{gap:6px}
+}
+/* Let each plot take the space left by its captions and shared timeline. */
+.embedded .diffusion #bar{height:clamp(18px,1.6vw,23px);border-radius:4px}
+.embedded .diffusion .part{font-size:clamp(11px,1vw,14px)}
+.embedded .diffusion .subhead{min-height:16px;font-size:clamp(12px,1.04vw,15px);font-weight:545}
+.embedded .diffusion .formulaBlock,.embedded .diffusion .barBlock{gap:6px}
+.embedded .diffusion .sectionPlane{width:92%}
+@media(min-width:736px){
+ .embedded .diffusion main{height:100vh;display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:5px 6px 7px}
+ .embedded .diffusion #triptych{grid-template-rows:minmax(0,1fr)}
+ .embedded .diffusion .panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:5px}
+ .embedded .diffusion .panel .head{align-self:stretch}
+ .embedded .diffusion .intro{min-height:22px;margin-top:5px}
+ .embedded .diffusion .key{min-height:21px}
+ .embedded .diffusion .stage,.embedded .diffusion .map{width:auto;height:100%;max-width:100%;max-height:30.8vw;min-height:0;min-width:0;justify-self:center}
+ .embedded .diffusion #summary{padding:12px clamp(2%,calc(20vw - 124px),11.7%);gap:7%;margin:12px 1.5% 0;align-items:center;grid-template-columns:45% 48%}
+ .embedded .diffusion .math{width:100%;height:clamp(18px,1.65vw,24px)}
+ .embedded .diffusion #control{padding-top:9px}
+}
+@media(min-width:736px) and (max-height:600px){
+ .embedded .diffusion #summary{padding-block:9px;margin-top:9px}
+ .embedded .diffusion #control{padding-top:7px}
+ .embedded .diffusion .panel h2{font-size:clamp(16px,1.65vw,21px)}
+}
+@media(max-width:735px){
+ .embedded .diffusion .panel:last-child .map{max-width:min(82vw,360px)}
+ .embedded .diffusion .formulaBlock,.embedded .diffusion .barBlock{width:min(94%,400px)}
+ .embedded .diffusion .math{width:100%}
+ .embedded .diffusion .panel:last-child .head{width:100%}
+ .embedded .diffusion .sectionPlane{width:94%}
+ .embedded .diffusion #summary{gap:13px}
+}
+.embedded .heart .io{font-size:clamp(16px,1.33vw,19px);line-height:1.32;letter-spacing:-.03em;gap:7px 14px;margin-top:13px}
+.embedded .heart .io span{font-weight:480;color:#606066}
+.embedded .heart .io b{font-weight:580}
+.embedded .heart .cb{font-size:clamp(11px,.94vw,13px);width:78%;line-height:1.35;margin-block:9px 7px;color:#515156}
+.embedded .heart .cb i{height:6px;margin-block:4px 2px;border:0;border-radius:5px}
+.embedded .heart .hx{letter-spacing:-.01em}
+@media(min-width:920px) and (max-width:1180px){
+ .embedded .heart .io {gap:7px 10px;font-size:clamp(14px,1.44vw,16px)}
+}
+@media(max-width:919px){
+ .embedded .heart .io{margin-top:5px;gap:4px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:clamp(14px,2.85vw,18px);text-align:center}
+ .embedded .heart .io span{grid-row:1;font-size:.95em}
+ .embedded .heart .io b{grid-row:2}
+ .embedded .heart .cb{margin-block:3px}
+}
+
+
+/* Same light-background playback rail in both in-page models. */
+.embedded .heart #frame{appearance:none;background:transparent;cursor:pointer;touch-action:pan-y;min-width:0}
+.embedded .heart #frame::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,#0071e3 var(--fill,0%),#dedee3 var(--fill,0%))}
+.embedded .heart #frame::-webkit-slider-thumb{appearance:none;margin-top:-5px;width:14px;height:14px;border-radius:50%;background:#0071e3;box-shadow:0 0 0 2px #f5f5f7}
+.embedded .heart #frame::-moz-range-track{background:#dedee3;border-radius:3px;height:4px}
+.embedded .heart #frame::-moz-range-progress{background:#0071e3;height:4px;border-radius:3px}
+.embedded .heart #frame::-moz-range-thumb{background:#0071e3;border:2px solid #f5f5f7;width:14px;height:14px;border-radius:50%}
+.embedded .heart .left .rhead h2{text-wrap:balance}
+@media(max-width:919px){.embedded .heart .left h2{text-align:center}}
