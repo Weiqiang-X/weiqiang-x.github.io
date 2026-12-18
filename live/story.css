@@ -10,7 +10,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 #mainNav .cv:hover{color:white;background:#06c}
 .credentials{--mark:clamp(88px,8.3vw,108px);grid-template-columns:1fr 1fr;column-gap:6%;row-gap:30px}
 .credentials dl{display:grid;gap:30px;margin-top:30px}
-.credentials dl>div:not(.text-only){position:relative;padding-left:calc(var(--mark) + clamp(18px,1.85vw,26px))}
+.credentials dl>div{position:relative;padding-left:calc(var(--mark) + clamp(18px,1.85vw,26px))}
 .credentials dt{margin:0;text-wrap:balance}
 .credentials dd{text-wrap:pretty}
 .credentials a{color:inherit}
