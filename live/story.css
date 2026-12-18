@@ -8,6 +8,53 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 }
 #mainNav .cv{color:white;background:#0071e3;font-size:13px;font-weight:500;padding:5px 14px}
 #mainNav .cv:hover{color:white;background:#06c}
+/* Section shortcuts stay in the margin, clear of the simulation controls. */
+.shortcuts{
+ --step:clamp(44px,6.2svh,58px);--dot-x:12px;--accent:var(--blue);
+ position:fixed;z-index:1020;top:calc(50% + var(--nav)/2);transform:translateY(-50%);
+ left:clamp(6px,50% - 745px,48px);color:#727279;
+}
+.shortcuts a.on-dark{color:#c1c1ca;--accent:#70baff}
+.shortcuts a{
+ position:relative;display:flex;align-items:center;width:54px;height:var(--step);
+ padding-left:calc(var(--dot-x) + 14px);color:inherit;font-size:11px;font-weight:500;
+ letter-spacing:0;text-decoration:none;transition:color .18s;
+}
+.shortcuts a::before,.shortcuts a::after{content:"";position:absolute;left:var(--dot-x);transform:translateX(-50%)}
+.shortcuts a::before{
+ width:7px;height:7px;border-radius:50%;background:#a6a6ae;
+ transition:background .18s,box-shadow .18s;
+}
+.shortcuts a:not(:last-child)::after{top:calc(50% + 10px);height:calc(100% - 20px);width:1px;background:#9b9ba266}
+.shortcuts a:is([aria-current],:focus-visible){color:var(--accent);font-weight:600}
+.shortcuts a[aria-current]::before{background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
+.shortcuts a span:last-child{
+ pointer-events:none;position:absolute;left:100%;white-space:nowrap;opacity:0;
+ background:#242428;color:white;font-weight:500;font-size:12px;padding:6px 10px;border-radius:8px;
+ transform:translateX(-4px);transition:opacity .15s,transform .15s;
+}
+.shortcuts a:focus-visible span:last-child{opacity:1;transform:none}
+@media(hover:hover){
+ .shortcuts a:hover{color:var(--accent)}
+ .shortcuts a:hover::before{background:currentColor}
+ .shortcuts a:hover:not(.dismissed) span:last-child{opacity:1;transform:none}
+}
+@media(min-width:1150px){
+ .showcase iframe{max-width:calc(100% - 112px)}
+}
+@media(max-width:1149px){
+ .shortcuts{left:0}
+ .shortcuts a{width:24px;padding:0}
+ .shortcuts a span:first-child{position:absolute;opacity:0}
+}
+@media(max-width:849px){
+ .shortcuts{--dot-x:10px;--step:40px}
+ .shortcuts a::before{width:5px;height:5px}
+ .shortcuts a:not(:last-child)::after{top:calc(50% + 8px);height:calc(100% - 16px)}
+ .showcase iframe{max-width:calc(100% - 32px)}
+}
+@media(max-height:360px){.shortcuts{--step:32px}}
+@media(max-height:240px){.shortcuts{display:none}}
 .credentials{--mark:clamp(88px,8.3vw,108px);grid-template-columns:1fr 1fr;column-gap:6%;row-gap:30px}
 .credentials dl{display:grid;gap:30px;margin-top:30px}
 .credentials dl>div{position:relative;padding-left:calc(var(--mark) + clamp(18px,1.85vw,26px))}
@@ -38,7 +85,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 }
 /* Intro */
 #profile{padding:var(--nav) 0 0;text-align:left}
-#profile .wrap{display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;column-gap:5%;min-height:clamp(510px,calc(100svh - var(--nav) - 65px),890px);padding-block:clamp(48px,6svh,78px)}
+#profile .wrap{display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;column-gap:5%;min-height:max(510px,100svh - var(--nav));padding-block:clamp(48px,6svh,78px)}
 #profile .portrait{grid-area:1/2;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8%;align-self:center}
 #profile h1{font-size:clamp(52px,5.7vw,78px);line-height:1.06;letter-spacing:-.048em;font-weight:640;margin:0 0 13px}
 #profile h1 span{color:#6e6e73;font-size:.68em;font-weight:440;letter-spacing:-.042em}
@@ -85,7 +132,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 }
 @media(max-width:849px){
  #profile{text-align:center}
- #profile .wrap{display:flex;flex-direction:column;justify-content:center;gap:30px;min-height:0;padding-block:clamp(50px,7svh,84px)}
+ #profile .wrap{display:flex;flex-direction:column;justify-content:center;gap:30px;min-height:calc(100svh - var(--nav));padding-block:clamp(50px,7svh,84px)}
  #profile .portrait{width:clamp(168px,24svh,235px);border-radius:16%}
  #profile h1{font-size:clamp(36px,9.5vw,66px);margin-bottom:13px}
  #profile .role{font-size:clamp(15px,2.3vw,18px);line-height:1.4}
@@ -152,7 +199,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
 #binding iframe{width:min(96%,1410px);height:clamp(479px,min(44vw,calc(88svh - 164px)),707px);background:#101014;color-scheme:dark}
 #diffusion iframe{height:clamp(524px,min(29vw + 300px,88svh - 164px),670px)}
 #heart iframe{height:clamp(517px,min(49vw,88svh - 164px),700px);width:min(94%,1340px)}
-#vascular{min-height:0;padding-block:clamp(60px,8.5svh,105px);gap:clamp(22px,3.7svh,38px)}
+#vascular{padding-block:clamp(60px,8.5svh,105px);gap:clamp(22px,3.7svh,38px)}
 #vascular h2{max-width:none;text-wrap:balance}
 @media(min-width:850px){#vascular h2{font-size:min(3.38vw,56px)}}
 .carotids{width:min(76%,max(485px,84svh),755px)}
@@ -181,7 +228,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
  #heart iframe{height:clamp(475px,100svh - 215px,580px)}
 }
 @media(max-width:849px){
- #tissue .split{padding-block:60px;min-height:0;gap:18px}
+ #tissue .split{padding-block:60px;gap:18px}
  #tissue .copy{padding:0}
  #tissue h2{margin-inline:auto;font-size:clamp(28px,8.15vw,44px);max-width:11em;text-wrap:balance}
  .challenges{width:fit-content;margin:18px auto 0;font-size:clamp(14px,3.5vw,17px)}
@@ -189,7 +236,7 @@ h1,h2,.navbar-brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display
  .challenges li:before{display:none}
  #tissue figure{width:100%;gap:12px}
  .specimen{width:min(100%,430px)}
- .showcase{padding-block:55px;min-height:0;gap:35px}
+ .showcase{padding-block:55px;gap:35px}
  #binding iframe{height:clamp(698px,calc(525px + 48vw),935px)}
  #diffusion iframe{height:850px}
  .carotids{width:min(94%,568px)}

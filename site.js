@@ -1,11 +1,112 @@
 'use strict';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const figures = [...document.querySelectorAll('iframe[data-src]')];
+const profile = document.querySelector('#profile');
+
+function sectionNavigation() {
+  const rail = document.querySelector('.shortcuts');
+  const header = document.querySelector('#mainNav .navbar-brand');
+  const links = [...rail.querySelectorAll('a')];
+  const panels = [...document.querySelectorAll('#profile, #tissue, .showcase, #publications, #education')];
+  const dark = document.querySelector('#binding');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current;
+
+  for (const link of links) {
+    link.addEventListener('click', () => link.classList.add('dismissed'));
+    link.addEventListener('pointerleave', () => link.classList.remove('dismissed'));
+  }
+
+  function indicate() {
+    const middle = (innerHeight + header.offsetHeight) / 2;
+    const panel = panels.find(section => section.getBoundingClientRect().bottom > middle);
+    const id = panel?.closest('#delivery') ? 'tissue' : panel === profile ? 'page-top' : panel?.id;
+    const band = dark.getBoundingClientRect();
+    const bounds = rail.getBoundingClientRect();
+    const step = bounds.height / links.length;
+    links.forEach((link, i) => {
+      const y = bounds.top + (i + .5) * step;
+      link.classList.toggle('on-dark', y >= band.top && y < band.bottom);
+    });
+    if (id !== current) {
+      current = id;
+      for (const link of links) {
+        if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  // Let the browser handle the gesture. Only finish a forward movement
+  // after it comes to rest, and leave room to read oversized sections.
+  let origin = null, lastY = scrollY, destination = null, timer, touching = false;
+  function interrupt() {
+    clearTimeout(timer);
+    origin = null;
+    if (destination !== null) {
+      destination = null;
+      window.scrollTo({top:scrollY, behavior:'instant'});
+    }
+  }
+  function settle() {
+    const distance = scrollY - origin;
+    origin = null;
+    const top = header.offsetHeight, height = innerHeight - top;
+    if (reduced.matches || distance < 2 || distance > height * .9 || height < 360) return;
+    const next = panels.findIndex(panel => panel.getBoundingClientRect().top > top + 1);
+    if (next < 1) return;
+    const remaining = panels[next].getBoundingClientRect().top - top;
+    const previous = panels[next - 1];
+    // The profile includes the fixed header's space in its own padding.
+    const size = previous.offsetHeight - (previous === profile ? top : 0);
+    const threshold = innerWidth >= 850 ? Math.min(90, height * .11) : height * .33;
+    const reach = size <= height + 24 ? height - threshold : height * .2;
+    if (remaining > reach) return;
+    destination = Math.round(scrollY + remaining);
+    window.scrollTo({top:destination, behavior:'smooth'});
+  }
+  function queue() {
+    clearTimeout(timer);
+    if (!touching && origin !== null) timer = setTimeout(settle, 140);
+  }
+  function listen(view) {
+    // Wheel and touch events over the embedded simulations stay in their frame.
+    view.addEventListener('wheel', e => {
+      if (destination !== null || e.deltaY < 0) interrupt();
+      if (e.ctrlKey || e.deltaY <= Math.abs(e.deltaX)) return;
+      origin ??= lastY;
+      queue();
+    }, {passive:true});
+    view.addEventListener('pointerdown', interrupt, {passive:true});
+    view.addEventListener('keydown', interrupt);
+    view.addEventListener('touchstart', () => {
+      interrupt();
+      touching = true;
+      origin = scrollY;
+    }, {passive:true});
+    view.addEventListener('touchend', () => {touching = false; queue()}, {passive:true});
+    view.addEventListener('touchcancel', () => {touching = false; interrupt()}, {passive:true});
+  }
+  listen(window);
+  for (const frame of figures) frame.addEventListener('load', () => listen(frame.contentWindow));
+  window.addEventListener('scroll', () => {
+    if (scrollY < lastY) interrupt();
+    if (destination !== null && Math.abs(scrollY - destination) <= 1) destination = null;
+    lastY = scrollY;
+    queue();
+    indicate();
+  }, {passive:true});
+  window.addEventListener('resize', interrupt);
+  window.addEventListener('hashchange', interrupt);
+  reduced.addEventListener('change', interrupt);
+  new ResizeObserver(indicate).observe(document.body);
+  indicate();
+}
+sectionNavigation();
 
 // Measure the unscaled labels so the pointer effect never moves its own target.
 const interests = document.querySelector('.interests');
 const keywords = [...interests.querySelectorAll('li > span')];
-const profile = document.querySelector('#profile');
 let highlighting = false;
 function clearKeywords() {
   if (!highlighting) return;
