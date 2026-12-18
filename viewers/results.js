@@ -377,13 +377,15 @@ const histories=series.map(({x,y,refY})=>{
 });
 const description='Relative L² error of the tissue-averaged unbound concentration curve versus FEM, weighted by elapsed time. Averaging can mask local differences. At 4 h the full 3D field errors are '+META.models.healthy.volumeError.toFixed(3)+'% (healthy) and '+META.models.calcified.volumeError.toFixed(3)+'% (calcified).';
 const chartLabel=chart.getAttribute('aria-label');
+const svg=chart.querySelector('svg'),range=$('error-range'),values=chart.querySelectorAll('.metric .value');
+chart.querySelector('.metric').title=description;
 let plot;
 function buildChart(){
-  chart.replaceChildren();
+  svg.replaceChildren();
   const w=chart.clientWidth,h=chart.clientHeight;
   const l=w<325?33:41,r=w-17,top=9,bot=h-23;
   const X=t=>l+(r-l)*t/24,Y=v=>bot-(bot-top)*v/.08;
-  const svg=svgEl('svg',{viewBox:'0 0 '+w+' '+h},chart);
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svgEl('rect',{x:l,y:top,width:X(4)-l,height:Math.max(0,bot-top),fill:'#ffffff',opacity:.045},svg);
   svgEl('line',{x1:X(4),x2:X(4),y1:top,y2:bot,stroke:'#737380','stroke-dasharray':'3 4'},svg);
   for(let i=0;i<=4;i++){
@@ -408,23 +410,15 @@ function buildChart(){
   }
   const cursor=svgEl('line',{y1:top,y2:bot,stroke:'#ffffff',opacity:.52},svg);
   const marks=series.map(q=>svgEl('circle',{r:4.1,fill:q.color,stroke:'#141418','stroke-width':1.5},svg));
-  const metric=svgEl('g',{class:'metric','text-anchor':'end'},svg);
-  const gap=w<320?20:24;
-  svgEl('title',{},metric,description);
-  const range=svgEl('text',{x:r-4,y:top+17},metric);
-  const values=series.map((s,i)=>{
-    const y=top+17+gap*(i+1);
-    svgEl('text',{x:r-(w<320?72:88),y,style:'fill:'+s.color},metric,i?'Calcified':'Healthy');
-    return svgEl('text',{x:r-4,y,class:'value'},metric);
-  });
-  plot={rect,cursor,marks,l,r,X,Y,range,values,heading:w<300?'L² error of mean':'Relative L² error of mean'};
+  plot={rect,cursor,marks,l,r,X,Y,heading:w<300?'L² error of mean':'Relative L² error of mean'};
   syncChart();
 }
 function syncChart(){
-  const {rect,cursor,marks,X,Y,range,values,heading}=plot,t=state.t,x=X(t);
+  const {rect,cursor,marks,X,Y,heading}=plot,t=state.t,x=X(t);
   const hour=t.toFixed(t>0&&t<.1?2:1)+' h';
   const span=t>0?'0–'+hour:'0 h';
-  range.textContent=heading+' · '+span;
+  const caption=heading+' · '+span;
+  if(range.textContent!==caption)range.textContent=caption;
   rect.setAttribute('width',x);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
   series.forEach((s,i)=>{
     marks[i].setAttribute('cx',x);
