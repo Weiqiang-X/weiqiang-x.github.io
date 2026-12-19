@@ -39,7 +39,8 @@ function sectionNavigation() {
 
   // Let the browser handle the gesture. Only finish a forward movement
   // after it comes to rest, and leave room to read oversized sections.
-  let origin = null, lastY = scrollY, destination = null, timer, touching = false;
+  let origin = null, lastY = scrollY, destination = null, timer;
+  let touching = false, fromTouch = false;
   function interrupt() {
     clearTimeout(timer);
     origin = null;
@@ -49,20 +50,25 @@ function sectionNavigation() {
     }
   }
   function settle() {
-    const distance = scrollY - origin;
+    const start = origin;
     origin = null;
     const top = header.offsetHeight, height = innerHeight - top;
-    if (reduced.matches || distance < 2 || distance > height * .9 || height < 360) return;
+    if (reduced.matches || height < 360 || (fromTouch && scrollY - start < 2)) return;
     const next = panels.findIndex(panel => panel.getBoundingClientRect().top > top + 1);
     if (next < 1) return;
-    const remaining = panels[next].getBoundingClientRect().top - top;
-    const previous = panels[next - 1];
-    // The profile includes the fixed header's space in its own padding.
-    const size = previous.offsetHeight - (previous === profile ? top : 0);
-    const threshold = innerWidth >= 850 ? Math.min(90, height * .11) : height * .33;
-    const reach = size <= height + 24 ? height - threshold : height * .2;
-    if (remaining > reach) return;
-    destination = Math.round(scrollY + remaining);
+    const target = scrollY + panels[next].getBoundingClientRect().top - top;
+    const panel = panels[next - 1];
+    const panelTop = Math.max(0, scrollY + panel.getBoundingClientRect().top - top);
+
+    // Use the portion of the next section already visible, not the length of
+    // a wheel burst. Trackpads can send many small events for a single swipe.
+    const visible = scrollY + height - target;
+    const crossed = start < panelTop - 2;
+    const longPanel = target - panelTop > height * 1.2 || panel.classList.contains('chapter');
+    const threshold = fromTouch ? Math.min(160, height * .25) : 40;
+    // A flick that already crossed a heading should not skip a second page.
+    if (visible < (crossed || longPanel ? height * .8 : threshold)) return;
+    destination = Math.round(target);
     window.scrollTo({top:destination, behavior:'smooth'});
   }
   function queue() {
@@ -72,8 +78,10 @@ function sectionNavigation() {
   function listen(view) {
     // Wheel and touch events over the embedded simulations stay in their frame.
     view.addEventListener('wheel', e => {
-      if (destination !== null || e.deltaY < 0) interrupt();
-      if (e.ctrlKey || e.deltaY <= Math.abs(e.deltaX)) return;
+      if (e.ctrlKey || e.deltaY < 0) return interrupt();
+      if (e.deltaY <= Math.abs(e.deltaX)) return;
+      if (destination !== null) interrupt();
+      touching = fromTouch = false;
       origin ??= lastY;
       queue();
     }, {passive:true});
@@ -81,7 +89,7 @@ function sectionNavigation() {
     view.addEventListener('keydown', interrupt);
     view.addEventListener('touchstart', () => {
       interrupt();
-      touching = true;
+      touching = fromTouch = true;
       origin = scrollY;
     }, {passive:true});
     view.addEventListener('touchend', () => {touching = false; queue()}, {passive:true});
@@ -96,7 +104,8 @@ function sectionNavigation() {
     queue();
     indicate();
   }, {passive:true});
-  window.addEventListener('resize', interrupt);
+  // Collapsing mobile browser bars changes height during a swipe.
+  window.addEventListener('resize', () => { if (!fromTouch) interrupt() });
   window.addEventListener('hashchange', interrupt);
   reduced.addEventListener('change', interrupt);
   new ResizeObserver(indicate).observe(document.body);
