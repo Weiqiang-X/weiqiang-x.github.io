@@ -114,32 +114,35 @@ function sectionNavigation() {
 sectionNavigation();
 
 // Measure the unscaled labels so the pointer effect never moves its own target.
-const interests = document.querySelector('.interests');
-const keywords = [...interests.querySelectorAll('li > span')];
-let highlighting = false;
-function clearKeywords() {
-  if (!highlighting) return;
-  highlighting = false;
-  for (const word of keywords) word.style.removeProperty('--proximity');
-}
-profile.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse') return;
-  const box = interests.getBoundingClientRect();
-  const x = event.clientX - box.left, y = event.clientY - box.top;
-  if (x < -30 || x > box.width + 30 || y < -24 || y > box.height + 24) return clearKeywords();
-  const levels = keywords.map(word => {
-    const left = word.offsetLeft, height = word.offsetHeight;
-    const dx = Math.max(0, left - x, x - left - word.offsetWidth);
-    const dy = Math.max(0, Math.abs(y - word.offsetTop - height / 2) - height * .2);
-    const d = Math.min(1, Math.hypot(dx / 30, dy / (height * .75)));
-    return 1 - d * d * (3 - 2 * d);
+function highlightNearby(section, list) {
+  const words = [...list.querySelectorAll('li > span')];
+  let highlighting = false;
+  function clear() {
+    if (!highlighting) return;
+    highlighting = false;
+    for (const word of words) word.style.removeProperty('--proximity');
+  }
+  section.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const box = list.getBoundingClientRect();
+    const x = event.clientX - box.left, y = event.clientY - box.top;
+    if (x < -30 || x > box.width + 30 || y < -24 || y > box.height + 24) return clear();
+    const levels = words.map(word => {
+      const left = word.offsetLeft, height = word.offsetHeight;
+      const dx = Math.max(0, left - x, x - left - word.offsetWidth);
+      const dy = Math.max(0, Math.abs(y - word.offsetTop - height / 2) - height * .2);
+      const d = Math.min(1, Math.hypot(dx / 30, dy / (height * .75)));
+      return 1 - d * d * (3 - 2 * d);
+    });
+    highlighting = true;
+    words.forEach((word, i) => word.style.setProperty('--proximity', levels[i].toFixed(2)));
   });
-  highlighting = true;
-  keywords.forEach((word, i) => word.style.setProperty('--proximity', levels[i].toFixed(2)));
-});
-profile.addEventListener('pointerleave', clearKeywords);
-window.addEventListener('scroll', clearKeywords);
-window.addEventListener('blur', clearKeywords);
+  section.addEventListener('pointerleave', clear);
+  window.addEventListener('scroll', clear);
+  window.addEventListener('blur', clear);
+}
+highlightNearby(profile, profile.querySelector('.interests'));
+highlightNearby(document.querySelector('#tissue'), document.querySelector('.challenges'));
 
 // Load each simulation a little before it enters view. Keep mobile figures
 // at their intrinsic height so that the page has just one scrollbar.

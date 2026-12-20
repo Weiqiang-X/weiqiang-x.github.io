@@ -51,6 +51,7 @@ input::-moz-range-thumb{border:none;background:#f5f8ff;width:13px;height:13px}
 #times b{font-weight:550}
 #times div span{font-size:.93em;color:var(--muted)}
 #times strong{font-size:1.2em;letter-spacing:-.035em;font-weight:580}
+#times .pirbf-time{color:#ff6961;font-size:1.34em;font-weight:660}
 #measure{font-size:1.04em;font-weight:550;letter-spacing:-.03em}
 #measure span+span{font-weight:450;color:var(--muted);font-size:.89em;letter-spacing:0}
 #chart{position:relative;min-height:0;touch-action:pan-y;user-select:none;cursor:ew-resize}
