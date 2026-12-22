@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carrier diffusion and mineral binding in coronary tissue</title>
-<link rel="stylesheet" href="results.css?v=3">
+<link rel="stylesheet" href="results.css?v=4">
 <script defer src="inline.js"></script>
-<script defer src="results.js?v=2"></script>
+<script defer src="results.js?v=3"></script>
 </head>
 <body>
 <section id="comparison" aria-label="Transport in healthy and calcified coronary media">
@@ -14,7 +14,7 @@
     <span class="healthy">Healthy</span>
     <span class="calcified">10% calcified</span>
   </div>
-  <div id="stage" role="img" title="The 3D illustration uses flow fields from a separate simulation. The error estimates compare the tissue means in the graph." aria-label="Two 80 micrometre cubes of tissue, with white unbound particles and turquoise particles bound to mineral. The 3D flow fields illustrate a separate simulation.">
+  <div id="stage" role="img" title="The 3D illustration uses flow fields from a separate simulation. The graph compares matched PI-RBF and FEM time series." aria-label="Two 80 micrometre cubes of tissue, with white unbound particles and turquoise particles bound to mineral. The 3D flow fields illustrate a separate simulation.">
     <canvas id="gl"></canvas>
     <div role="status" id="loading"><span></span></div>
   </div>
@@ -44,11 +44,18 @@
 <section id="results" aria-label="Comparison with finite elements">
   <div id="times">
     <h2 title="Runtime benchmark on a separate calcified tissue mesh, using the same mesh for both solvers.">Calcified tissue<span>Runtime benchmark</span></h2>
-    <div><b>PI-RBF</b><span>RTX 4080 16 GB</span><strong class="pirbf-time">51.12 s</strong></div>
+    <div><b>PI-RBF</b><span>RTX 4080 16 GB</span><strong class="pirbf-time">51 s</strong></div>
     <div><b>FEM</b><span>A100 80 GB</span><strong>6 h 27 min</strong></div>
     <p class="gain" title="23,223.524 s ÷ 51.122 s = 454.3. GPU specifications give installed memory capacity.">≈450× faster</p>
   </div>
-  <div id="measure"><span>Mean unbound concentration</span><span><i>C̄</i> / <i>C</i><sub>ref</sub></span></div>
+  <div id="measure">
+    <div role="group" aria-label="Quantity compared with FEM">
+      <button type="button" aria-controls="chart" aria-pressed="true" id="unbound" aria-label="Mean unbound concentration" title="Mean unbound concentration">Unbound<span> concentration</span></button>
+      <button type="button" aria-controls="chart" aria-pressed="false" id="bound" aria-label="Bound amount" title="Total amount bound to mineral in calcified tissue">Bound amount</button>
+    </div>
+    <span id="concentration-unit"><i>C̄</i> / <i>C</i><sub>ref</sub></span>
+    <span id="amount-unit" hidden>fmol</span>
+  </div>
   <div id="chart" role="img" aria-label="Mean unbound particle concentrations over 24 hours, comparing PI-RBF with FEM for each tissue.">
     <svg aria-hidden="true"></svg>
     <div class="metric">
