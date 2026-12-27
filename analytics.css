@@ -1,0 +1,40 @@
+#analytics-settings {
+  padding:0; border:0; color:inherit; background:none; font:inherit;
+  letter-spacing:inherit; text-underline-offset:.16em;
+}
+#analytics-settings:hover {color:var(--blue);text-decoration:underline}
+#analytics-choice {
+  position:fixed; bottom:max(20px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); z-index:1035; width:min(684px,calc(100% - 32px));
+  max-height:calc(100svh - 44px); overflow:auto; overscroll-behavior:contain;
+  padding:16px 20px; border:1px solid #0001; border-radius:19px;
+  color:var(--ink); background:#fff; text-align:left;
+  box-shadow:0 4px 25px #16162c12,0 1px 5px #16162c0a;
+  font-size:13px; line-height:1.45; letter-spacing:-.012em;
+}
+#analytics-choice:not([hidden]) {display:flex;align-items:center;gap:24px}
+#analytics-choice h2 {font-family:inherit; font-size:15px; line-height:1.35; font-weight:600; letter-spacing:-.022em}
+#analytics-choice p {margin:4px 0;color:#54545a}
+#analytics-choice summary {
+  color:var(--blue);font-size:13px;font-weight:480;line-height:1.45;cursor:pointer;
+  padding:0;list-style:none;display:inline;letter-spacing:inherit;
+}
+#analytics-choice summary::after,#analytics-choice summary::-webkit-details-marker {display:none}
+#analytics-choice summary:hover {text-decoration:underline}
+#analytics-choice details p {margin-top:8px}
+.analytics-actions {display:flex;gap:9px;flex:none}
+.analytics-actions button {
+  color:#075bb4; background:#edf4fc; border:0; border-radius:24px;
+  font:inherit; font-weight:550; cursor:pointer;min-width:84px;min-height:39px;
+}
+.analytics-actions button:hover {background:#dfeeff}
+#analytics-settings:focus-visible,.analytics-actions button:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:680px), (max-height:500px) {
+  #analytics-choice {width:min(440px,calc(100% - 24px));bottom:max(12px,env(safe-area-inset-bottom));padding:15px 17px}
+  #analytics-choice:not([hidden]) {display:block}
+  .analytics-actions {margin-top:12px}
+  .analytics-actions button {flex:1;min-height:41px}
+}
+@media (max-width:550px) {
+  footer .wrap #analytics-settings {order:2}
+}
