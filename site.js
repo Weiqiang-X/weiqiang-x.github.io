@@ -8,7 +8,7 @@ function sectionNavigation() {
   const header = document.querySelector('#mainNav .navbar-brand');
   const links = [...rail.querySelectorAll('a')];
   const panels = [...document.querySelectorAll('#profile, #tissue, .showcase, #publications, #education')];
-  const dark = document.querySelector('#binding');
+  const dark = [...document.querySelectorAll('#binding, #cine')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current;
 
@@ -20,13 +20,14 @@ function sectionNavigation() {
   function indicate() {
     const middle = (innerHeight + header.offsetHeight) / 2;
     const panel = panels.find(section => section.getBoundingClientRect().bottom > middle);
-    const id = panel?.closest('#delivery') ? 'tissue' : panel === profile ? 'page-top' : panel?.id;
-    const band = dark.getBoundingClientRect();
+    const id = panel?.closest('#delivery') ? 'tissue' : panel === profile ? 'page-top' :
+      panel?.id === 'cine' ? 'heart' : panel?.id;
+    const bands = dark.map(section => section.getBoundingClientRect());
     const bounds = rail.getBoundingClientRect();
     const step = bounds.height / links.length;
     links.forEach((link, i) => {
       const y = bounds.top + (i + .5) * step;
-      link.classList.toggle('on-dark', y >= band.top && y < band.bottom);
+      link.classList.toggle('on-dark', bands.some(band => y >= band.top && y < band.bottom));
     });
     if (id !== current) {
       current = id;
