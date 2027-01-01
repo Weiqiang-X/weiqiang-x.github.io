@@ -382,6 +382,7 @@ function gpuRenderer(gl){
    gl_Position=vec4(q.xy*scale,-q.z/150.,1.);
   }`,`
   uniform sampler2D atlas;
+  uniform bool enhanced;
   uniform vec2 tile;
   in vec2 uv;
   out vec4 frag;
@@ -392,13 +393,19 @@ function gpuRenderer(gl){
    vec2 tex=(tile+clamp(uv,vec2(1./180.),vec2(179./180.)))/5.;
    float g=texture(atlas,tex).r;
    vec3 mri=vec3(.055,.09,.115)+g*vec3(.85,.91,.96);
+   float opacity=.34+.3*g;
+   if(enhanced){
+    float v=mix(g,smoothstep(.14,.71,g),.78);
+    mri=vec3(.012,.021,.032)+v*vec3(.954,.967,.968);
+    opacity=.58+.24*v;
+   }
    float rim=smoothstep(1.-2.1*edge,1.-.6*edge,r);
-   frag=vec4(mix(mri,vec3(.83,.94,1.),rim),mix(.34+.3*g,.96,rim));
+   frag=vec4(mix(mri,vec3(.83,.94,1.),rim),mix(opacity,.96,rim));
   }`);
  const uniforms=(p,keys)=>Object.fromEntries(keys.split(' ').map(k=>[k,gl.getUniformLocation(p,k)]));
 
  const loc=uniforms(surface,'palette[0] channel rot t scale origin');
- const dl=uniforms(disk,'center rightward downward scale halfFov tile atlas');
+ const dl=uniforms(disk,'center rightward downward scale halfFov tile atlas enhanced');
  const texture=gl.createTexture();let loaded=-1;
  gl.bindTexture(gl.TEXTURE_2D,texture);
  for(const k of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
@@ -454,7 +461,8 @@ function gpuRenderer(gl){
   gl.uniform1i(dl.atlas,0);gl.uniform2f(dl.tile,stepIndex%5,Math.floor(stepIndex/5));
   gl.uniform3fv(dl.center,c);gl.uniform3fv(dl.rightward,u);gl.uniform3fv(dl.downward,v);
   gl.uniform1f(dl.halfFov,half);
-  for(const [x,y,w,h,s] of areas){
+  for(const [ch,[x,y,w,h,s]] of areas.entries()){
+   gl.uniform1i(dl.enhanced,ch===0?1:0);
    gl.viewport(x,world.height-y-h,w,h);gl.uniform2f(dl.scale,s*2/w,s*2/h);
    // Edge-on: display the projected center line instead of a degenerate pair of triangles.
    if(Math.abs(m[5])*data.fov*s<1.25*dpr){
@@ -499,12 +507,15 @@ function cpuRenderer(){
    const row=clamp(Math.floor((b/data.fov+.5)*n),0,n-1);
    const g=atlasData[4*((sy+row)*5*n+sx+col)]/255;
    const edge=(half-Math.sqrt(d))*s*Math.abs(det)<1;
-   const alpha=edge?.93:.34+.3*g;
-   for(let k=4*i;k<out.length;k+=4*W*H){
+   const t=clamp((g-.14)/.57,0,1);
+   const tone=.22*g+.78*t*t*(3-2*t);
+   for(let k=4*i,ch=0;k<out.length;k+=4*W*H,ch++){
+    const high=ch===0;
+    const alpha=edge?.93:high?.58+.24*tone:.34+.3*g;
     const old=(1-alpha)*out[k+3]/255;
-    out[k]=(out[k]*old+alpha*(edge?211:14+217*g))/(old+alpha);
-    out[k+1]=(out[k+1]*old+alpha*(edge?239:23+232*g))/(old+alpha);
-    out[k+2]=(out[k+2]*old+alpha*(edge?255:29+245*g))/(old+alpha);
+    out[k]=(out[k]*old+alpha*(edge?211:high?3+243*tone:14+217*g))/(old+alpha);
+    out[k+1]=(out[k+1]*old+alpha*(edge?239:high?5+247*tone:23+232*g))/(old+alpha);
+    out[k+2]=(out[k+2]*old+alpha*(edge?255:high?8+247*tone:29+245*g))/(old+alpha);
     out[k+3]=255*(old+alpha);
    }
   }
