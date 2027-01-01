@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rapid cardiac mechanics from in vivo cardiac MRI using PI-RBF</title>
+<title>Inverse cardiac mechanics from real-time MRI</title>
 <script>if(self!==top)document.documentElement.classList.add('inline')</script>
 <style>
 :root{color-scheme:dark;--bg:#101014;--ink:#f5f5f7;--faint:#afb2bf;--line:#303039;--rest:#65cdf5;--exercise:#ffa274;--h:clamp(193px,min(22vw,50svh - 186px),346px);font:14px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.017em;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink)}
@@ -20,13 +20,36 @@ button:hover{color:white}
 button:disabled{opacity:.35;cursor:default}
 button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--rest);outline-offset:2px}
 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.pair{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;padding:4px;gap:3px;margin:clamp(14px,2.2vh,20px) auto;background:#22232a;border-radius:40px;border:1px solid #33353e}
-.pair button{height:38px;min-width:174px;border-radius:35px;color:#ced1dc;font-size:15px;padding:0 20px;font-weight:600}
-.pair button:hover{color:white;background:#30323a}
-.pair button[aria-pressed=true]{background:#f3f4f8;color:#14151a}
+#viewer{display:flex;flex-direction:column;gap:14px;min-width:0}
+.toolbar,.actions,.slice-tools,.tools,.controls,.set,.depth-row,.group,.pair{display:flex;align-items:center}
+.toolbar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;font-size:13px;margin-top:18px}
+.actions{justify-content:flex-end}
+.slice-tools,.actions{gap:12px}
+.group button{width:25px;border-radius:50%;color:#d9dbe5}
+.group button:enabled:hover{background:#30313b}
+.group output{width:52px;white-space:nowrap;text-align:center;font-weight:550}
+#sliceRange{width:clamp(58px,6.5vw,115px);margin-left:5px}
+.pair{background:#22232a;border:1px solid #33353e;border-radius:30px;padding:3px;gap:2px}
+.pair button{font-size:14px;height:32px;min-width:117px;padding:0 15px;color:#d4d5dc;border-radius:30px;font-weight:600}
+.pair button:hover{background:#34353d}
+.pair button[aria-pressed=true]{background:#f4f4f7;color:#121317}
+.chip{min-height:31px;font-size:13px;border:1px solid #383940;border-radius:9px;gap:5px;padding:0 10px;color:#e1e2e9}
+.chip svg{width:16px;height:16px}
+.chip:hover,.chip[aria-expanded=true]{background:#2c2d35}
+#plane{font-size:12px;min-height:28px;border-radius:20px;padding:0 10px}
+#plane[aria-pressed=true]{background:#72c3ff1a;border-color:#72c3ff4f;color:#94d3ff}
+#plane[aria-pressed=false] svg{visibility:hidden}
+.section-tools{position:relative}
+#cut{min-width:122px;justify-content:space-between}
+#cut[aria-expanded=true] svg{transform:rotate(180deg)}
+#sectionMenu{position:absolute;right:0;top:calc(100% + 8px);border:1px solid #40414a;z-index:3;border-radius:14px;padding:12px;background:#1c1d23;box-shadow:0 8px 28px #0008}
+#sectionMenu .pair button{min-width:100px;font-size:13px;padding:0 10px}
+.depth-row{gap:10px;margin:10px 3px 0}
+.depth-row output{width:48px;text-align:right}
+.depth-row:has(:disabled){opacity:.45}
 #stage{position:relative}
 .roster,.row,.scales{display:grid;grid-template-columns:var(--layout);align-items:center;text-align:center}
-.roster{font-size:clamp(14px,1.28vw,18px);font-weight:580;line-height:1.35;letter-spacing:-.025em}
+.roster{font-size:clamp(14px,1.22vw,18px);white-space:nowrap;font-weight:580;line-height:1.35;letter-spacing:-.025em}
 .unit{font-size:.85em;color:var(--faint);font-weight:420;letter-spacing:-.01em}
 .row{position:relative;padding:8px 0}
 .row+.row{border-top:1px solid #292931}
@@ -35,12 +58,11 @@ svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .tag h2::before{content:'';background:currentColor;display:block;height:2px;width:23px;margin:0 0 7px}
 #scan1 h2::before{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px)}
 .tag b{display:block;font-size:14px;margin:3px 0;font-weight:530}
-.tag small{font-size:12px;color:var(--faint)}
 .world{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cell,.study{height:var(--h);position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
 .cell{cursor:grab;touch-action:none}
 .cell:active{cursor:grabbing}
-.photo{max-width:100%;max-height:100%;cursor:pointer;border-radius:6px;display:block}
+.photo{max-width:100%;max-height:100%;border-radius:6px;display:block}
 .mobileTitle{display:none}
 .scales{min-height:34px;align-items:start}
 .scale{margin:0 auto;color:#c8cbd3;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;width:78%;max-width:260px;font-size:12px}
@@ -50,11 +72,9 @@ svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 #computeTime strong,#runtime strong{white-space:nowrap}
 @media(min-width:901px){
  #stage{--label:clamp(72px,6vw,88px);--slice:min(18.5%,calc(var(--h) + 18px));--layout:var(--label) var(--slice) repeat(3,minmax(0,1fr));display:grid;grid-template-columns:var(--layout)}
- .summary #stage{--layout:var(--label) var(--slice) 21% repeat(2,minmax(0,1fr))}
  #maps{grid-area:1 / 1 / 2 / -1}
  #plots{grid-area:1 / 4 / 2 / -1;position:absolute;inset:0;padding:0 10px 4px 14px}
- .inline #plots{padding-right:22px}
- .inline .controls{padding-right:16px}
+ .inline #plots{padding-right:12px}
 }
 #plots article{min-width:0;display:flex;flex-direction:column;gap:8px}
 .line{display:flex;justify-content:space-between;gap:4px;align-items:center}
@@ -64,22 +84,19 @@ svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;strok
 .readings[data-unit=""]::after{display:none}
 .chart{width:100%;flex:1;height:0;min-height:0;cursor:crosshair;display:block}
 .fields #plots,.summary .extra{display:none}
-.controls,.tools,.group,.set{display:flex;align-items:center}
-.controls{font-size:13px;gap:26px;border-top:1px solid var(--line);margin-top:13px;padding:13px 0 0}
+.controls{font-size:13px;gap:18px;border-top:1px solid var(--line);padding-top:10px}
 .set{gap:14px;flex:1;min-width:0}
-.tools{gap:18px}
-.tools button[aria-pressed=true]{color:#8bc4ff}
-.group{gap:2px}
-.group button{font-size:17px;width:24px}
-.group output{width:51px;white-space:nowrap;text-align:center;color:#ecedf3}
+.tools{gap:16px}
 #run{border-radius:50%;height:33px;width:33px;flex:none;background:#f2f3f7;color:#101116;padding:0}
 #run svg{width:17px;height:17px;fill:currentColor;stroke:none}
 .playing .play,body:not(.playing) .pause{display:none}
-input[type=range]{appearance:none;flex:1;min-width:32px;width:0;margin:0;cursor:pointer;background:linear-gradient(to right,#f0f2f7 var(--t),#45474f var(--t)) no-repeat center/100% 3px;height:28px}
+input[type=range]{appearance:none;--t:50%;flex:1;min-width:32px;width:0;margin:0;cursor:pointer;background:linear-gradient(to right,#f0f2f7 var(--t),#45474f var(--t)) no-repeat center/100% 3px;height:28px}
 input[type=range]::-webkit-slider-thumb{appearance:none;background:#f3f4f8;border-radius:50%;height:14px;width:14px}
 input[type=range]::-moz-range-thumb{border:0;border-radius:50%;background:#f3f4f8;height:14px;width:14px}
 #phase{min-width:50px;text-align:right;font-weight:550}
 #speed{width:64px}
+#sliceRange::-webkit-slider-thumb,#depth::-webkit-slider-thumb{width:12px;height:12px}
+#depth:disabled{cursor:default}
 dialog{background:#1b1c22;color:var(--ink);border:1px solid #3e404b;border-radius:16px;padding:22px 24px;width:min(94%,640px);max-height:90svh}
 dialog::backdrop{background:#020208ba}
 dialog h2{font-size:20px}
@@ -90,106 +107,186 @@ dialog summary{cursor:pointer;margin-top:14px}
 #fitPlots .chart{height:165px}
 #fitPlots .readings{font-size:11px}
 #fitPlots article{min-width:0}
+.inline main{width:100%;margin:0}
+.inline header{display:none}
+.inline body{min-height:0}
+.inline .toolbar{margin:0}
 @media(min-width:901px) and (max-height:850px){
- :root{--h:clamp(176px,min(22vw,50svh - 150px),260px)}
- main{margin:10px auto}h1{font-size:clamp(25px,2.45vw,34px)}header p{margin-top:6px;font-size:15px}
- .pair{margin:12px auto}.pair button{height:33px;font-size:14px}.controls{margin-top:6px;padding-top:8px}
+ :root{--h:clamp(157px,min(22vw,50svh - 144px),260px)}
+ main{margin:8px auto}h1{font-size:clamp(25px,2.45vw,34px)}header p{margin-top:6px;font-size:15px}
+ #viewer{gap:10px}.toolbar{margin-top:12px}.controls{padding-top:8px}
  .row{padding:5px 0}.scales{min-height:27px}
 }
-@media(max-width:1180px){
- .tools{gap:9px}.controls{gap:14px}.set{gap:8px}.readings{font-size:12px;gap:7px}
- #plots{column-gap:3%}.tag b{font-size:13px}.tag h2{font-size:16px}.scale{font-size:11px}
+@media(min-width:901px){
+ html.inline{--h:clamp(135px,min(23vw,50svh - 90px),299px)}
 }
-@media(max-width:1050px){
+@media(max-width:1180px){
+ .tools,.actions,.slice-tools{gap:8px}.controls{gap:14px}.set{gap:9px}.readings{font-size:12px;gap:7px}
+ #plots{column-gap:4%}.tag b{font-size:13px}.tag h2{font-size:16px}.scale{font-size:11px}
+ .pair button{font-size:13px;padding-inline:12px;min-width:100px}
+}
+@media(max-width:1090px){
  #plots .line{flex-direction:column;gap:1px}
- #plots article{gap:4px}.controls{font-size:12px}.tools{gap:5px}.line h3{font-size:14px}
+ #plots article{gap:4px}.controls{font-size:12px}.line h3{font-size:14px}
 }
 @media(max-width:900px){
- :root{--h:clamp(157px,39vw,261px);--layout:repeat(2,minmax(0,1fr))}
+ :root{--h:clamp(144px,39vw,261px)}
  main{width:94%;margin:18px auto}
+ .inline main{padding:0 3px 5px}
  h1{font-size:clamp(25px,4.8vw,34px)}
+ #viewer{gap:9px}
+ .toolbar{grid-template-columns:1fr auto;gap:6px}
+ .modes,#fields{grid-area:1/1;justify-self:start}
+ .actions{display:contents}
+ #expand,#collapse{grid-area:1/2;justify-self:end}
+ .slice-tools{grid-area:2/1;justify-self:start}
+ .section-tools{grid-area:2/2;justify-self:end}
+ #sliceRange{width:clamp(45px,16vw,120px)}
  .roster,.scales{display:none}
- .row{column-gap:2%;padding:5px 0 9px}
- .tag{display:flex;align-items:center;grid-column:1/-1;gap:10px}
- .tag h2{display:flex;gap:7px;align-items:center}
- .tag h2::before{margin:0;width:23px}
- .tag small{margin-left:auto}
- .cell,.study{margin:25px 0 24px}
+ #maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%}
+ .row{display:flex;flex-direction:column;align-items:stretch;padding:0}
+ .row+.row{border-top:0}
+ .tag{display:flex;justify-content:center;align-items:center;gap:8px}
+ .tag h2{display:flex;gap:6px;align-items:center}
+ .tag h2::before{margin:0;width:17px}
+ .cell,.study{margin:25px 0}
+ .study{margin-bottom:4px}
  .mobileTitle{display:block;position:absolute;top:-20px;left:0;right:0;font-size:13px;font-weight:550}
  .mobileTitle .scale{position:absolute;top:calc(var(--h) + 22px);left:12%;width:76%;margin:0;max-width:none;font-size:10px}
  .mobileTitle .scale i{height:4px;margin-bottom:2px}
- .controls{display:block;padding-top:8px;margin-top:0}
- .set{gap:10px}
- .tools{justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:6px}
- .pair button{min-width:0;flex:1;padding:0 14px;font-size:14px}
- #plots{position:static;grid-template-rows:auto auto;gap:22px 4%;background:none;padding:18px 0 4px;border-top:1px solid var(--line);margin-top:10px}
- #plots .chart{height:clamp(135px,28vw,195px);flex:none}
- main{display:flex;flex-direction:column}#stage{display:contents}
- #plots{order:3}
+ .controls{order:-1;border-top:0;border-bottom:1px solid var(--line);padding:0 0 8px}
+ .toolbar{order:-2}
+ .summary .cell.extra{display:flex;visibility:hidden}
+ #plots{position:absolute;bottom:0;left:0;right:0;height:calc(2 * var(--h) + 100px);gap:20px 3%;border-top:1px solid var(--line);padding:14px 0 4px}
  #plots .line{gap:3px}
- .line h3{font-size:14px}
 }
 @media(max-width:590px){
- .pair{width:100%;max-width:362px;margin:15px auto}
- .pair button{padding-inline:5px;font-size:13px;height:35px;gap:5px}
- .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5px}
- .group{justify-content:center;gap:0}.group button{width:21px}.group output{width:43px}
- .group:first-child{grid-area:1/1}.group:nth-of-type(2){grid-area:2/1}
- #cut{grid-area:2/2}#reset{grid-area:2/3}#about{grid-area:2/4}#plane{grid-area:1/3/2/5}
- .controls,.tag small{font-size:12px}
+ .pair button{padding-inline:10px;min-width:76px;font-size:13px}
+ .group button{width:21px;padding:0}
+ .group output{width:44px}
+ .toolbar,.chip,#plane{font-size:12px}
+ .toolbar,.slice-tools{column-gap:5px}
+ #cut{min-width:103px}
+ .chip,#plane{padding:0 6px;gap:3px}
+ #plane svg,.tools span{display:none}
+ #plane[aria-pressed=false]{color:var(--faint)}
+ .tools,.set{gap:6px}.tools button{width:28px}
+ .controls{gap:6px}#phase{min-width:42px}
  #fitPlots{grid-template-columns:minmax(0,1fr)}
- #plots{gap:20px 3%}.line h3{font-size:13px}.readings{font-size:11px}
- #plots .chart{height:144px}
+ .line h3{font-size:13px}.readings{font-size:11px}
  .mobileTitle{font-size:12px}
 }
-/* The site owns the outer heading, frame width and desktop height. */
-.inline main{width:100%;margin:0}
-.inline header{display:none}
-.inline .pair{margin:0 auto 14px}
-.inline body{min-height:0}
-@media(min-width:901px){
- html.inline{--h:clamp(135px,min(23vw,50svh - 92px),299px)}
- .inline .pair button{height:35px}
- .inline .controls{margin-top:8px;padding:9px 0 0}
- .inline .row{padding:5px 0}
+@media(max-width:370px){
+ .pair button{font-size:12px;padding-inline:7px;min-width:60px}
+ #sliceRange{width:clamp(34px,100vw - 286px,76px);margin:0}
+ #cut{min-width:90px;padding:0 4px}#cut svg{width:11px}
+ #plane{padding:0 4px;font-size:11px}
+ .group button{width:22px}.group output{width:39px;font-size:11px}
+ .tag b{font-size:11px}.tag h2::before{display:none}
 }
-@media(max-width:900px){
- .inline .pair{margin-bottom:10px}
- .inline main{padding:0 3px 5px}
+@media(max-width:310px){
+ .group button{width:17px}
+ #cut svg{display:none}
+ #cut{min-width:80px;justify-content:center}
+}
+/* The dialog uses the same cameras and clock as the inline comparison. */
+#fields,#collapse,#legend{display:none}
+html:has(#large[open]){overflow:hidden}
+#large{inset:0;width:min(96vw,1800px);height:94dvh;max-width:none;max-height:none;margin:auto;padding:clamp(12px,1.8vw,32px);background:var(--bg);overflow:hidden}
+#large::backdrop{background:#030308cc}
+#large #viewer{height:100%}
+#large .toolbar{margin:0}
+#large .modes,#large #expand,#large #about,#large #plots,#large .study,#large .extra,#large .roster,#large .scales,#large .mobileTitle{display:none}
+#large #fields,#large #collapse,#large #legend{display:flex}
+#large #fields button{min-width:0;padding-inline:clamp(10px,1.1vw,19px)}
+#large #collapse{width:34px;padding:0}
+#large #stage{display:block;flex:1;min-height:0}
+#large #maps{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:0}
+#large .row{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border:0}
+#large .row+.row{border-left:1px solid var(--line)}
+#large .tag{display:flex;gap:10px;align-items:center;justify-content:center}
+#large .tag h2::before{display:none}
+#large .tag h2{font-size:clamp(17px,1.6vw,24px)}
+#large .tag b{color:var(--faint);font-weight:400}
+#large .cell{width:100%;height:auto;margin:0;flex:1;min-height:0}
+#large #legend{align-items:center;justify-content:center;gap:26px;font-size:14px}
+#legend .scale{width:40%;margin:0;max-width:360px}
+#large .controls{order:0}
+@media(max-width:640px) and (orientation:portrait){
+ #large{width:100vw;height:100dvh;border:0;border-radius:0;padding:10px}
+ #large #maps{grid-template-columns:100%;grid-template-rows:1fr 1fr}
+ #large .row+.row{border:0;border-top:1px solid var(--line);padding-top:6px}
+ #large #fields button{padding-inline:7px}
+ #large #legend{font-size:12px;gap:17px}
+}
+@media(max-height:530px){
+ #large{height:100dvh;width:100vw;border:0;border-radius:0;padding:6px 10px}
+ #large #viewer{gap:3px}
+ #large .controls{padding:0;border:0}
+ #large .tag h2{font-size:16px}
 }
 </style>
 </head>
 <body class="summary">
 <main>
 <header>
- <h1>Rapid cardiac mechanics from in vivo cardiac MRI using PI-RBF</h1>
- <p>Meshfree reconstruction from segmentation point clouds &middot; 25 phases per scan<br><span id="computeTime">Compute time&ensp;<span style="display:inline-block"><strong>59 s at rest</strong> &middot; <strong>65 s during exercise</strong></span></span></p>
+ <h1>Inverse cardiac mechanics from real-time MRI</h1>
+ <p><span id="computeTime">PI-RBF compute time&ensp;<strong>≈60 s per scan</strong></span></p>
 </header>
-<nav class="pair" aria-label="Comparison view">
- <button id="hemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16V9c0-5 12-8 12-3v8q0 2-3 2.5L8 18q-1 0-1-2Z"/></svg>PV loops &amp; tension</button>
- <button id="tissues" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Strain &amp; stress</button>
-</nav>
+<div id="viewer">
+<div class="toolbar">
+ <div class="slice-tools">
+  <div class="group" role="group" aria-label="MRI slice">
+   <button id="back" aria-label="Previous slice"><svg viewBox="0 0 20 20"><path d="m13 4-6 6 6 6"/></svg></button>
+   <output id="sz" for="sliceRange"></output>
+   <input type="range" id="sliceRange" min="0" step="1" aria-label="MRI slice">
+   <button id="next" aria-label="Next slice"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></button>
+  </div>
+  <button id="plane" class="chip" aria-pressed="true" title="Show MRI slice in the 3D models"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg>MRI overlay</button>
+ </div>
+ <div class="pair modes" role="group" aria-label="Comparison view">
+  <button id="hemo" aria-pressed="true" title="Pressure–volume loops, tension and strain">PV loops</button>
+  <button id="tissues" aria-pressed="false">Strain &amp; stress</button>
+ </div>
+ <div id="fields" class="pair" role="group" aria-label="3D field">
+  <button>Displacement</button><button>Strain</button><button>Stress</button>
+ </div>
+ <div class="actions">
+  <div class="section-tools">
+   <button id="cut" class="chip" aria-expanded="false" aria-controls="sectionMenu"><span>Cross-section</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+   <div id="sectionMenu" hidden>
+    <div class="pair" role="group" aria-label="Heart view">
+     <button id="whole">Whole heart</button><button id="section">Cross-section</button>
+    </div>
+    <label class="depth-row">Depth<input type="range" id="depth" min="0" step="1"><output for="depth" id="offset"></output></label>
+   </div>
+  </div>
+  <button id="expand" class="chip" aria-haspopup="dialog" title="Compare rest and exercise in a larger 3D view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg>Expand 3D</button>
+  <button id="collapse" class="chip" aria-label="Close 3D comparison" title="Close (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button>
+ </div>
+</div>
 <div id="stage">
  <section id="maps" aria-label="Real-time MRI and PI-RBF estimates"></section>
  <section id="plots" aria-label="Estimated pressure, tension and strain"></section>
 </div>
+<div id="legend"></div>
 <section class="controls" aria-label="Playback and shared view controls">
  <div class="set"><button id="run" title="Play or pause (space)"><svg viewBox="0 0 20 20"><path class="play" d="M5 2 18 10 5 18Z"/><path class="pause" d="M4 2H8V18H4ZM12 2H16V18H12Z"/></svg></button>
  <input id="clock" aria-label="Cardiac cycle" type="range" min="0" max="100" value="36" step="0.1">
  <output id="phase">36%</output>
  <button id="speed" title="Change animation duration">4 s / beat</button></div>
- <div class="tools">
- <div class="group"><button id="back" aria-label="Previous slice">−</button><output id="sz"></output><button id="next" aria-label="Next slice">+</button></div>
- <button id="dots" aria-pressed="true">Contours</button><button id="plane" aria-pressed="true">MRI overlay</button>
- <button id="cut" aria-pressed="true">Cutaway</button><div class="group"><button aria-label="Move cut back" id="less">−</button><output id="offset"></output><button id="more" aria-label="Move cut forward">+</button></div><button id="reset">Reset</button><button id="about" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v4m0-7v.2"/></svg>Data</button>
+<div class="tools">
+  <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7.3 7.3 0 1 1 .5 5M3 3v5h5"/></svg><span>Reset</span></button>
+  <button id="about" title="Study data and timing" aria-label="Study data and timing" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v4m0-7v.2"/></svg><span>Data</span></button>
  </div>
 </section>
-
+</div>
 </main>
+<dialog id="large" aria-label="3D comparison at rest and during exercise"></dialog>
 <dialog id="notes" aria-labelledby="studyTitle"><div class="line"><h2 id="studyTitle">Real-time cardiac MRI</h2><button id="close">Close</button></div>
-<p>One participant at rest and during cycling. Each row follows the same fraction of the heartbeat across 25 phases reconstructed from free-breathing MRI slices.</p>
+<p>One participant at rest and during cycling. The two scans are synchronized by cardiac phase. PI-RBF reconstructs 25 phases per beat from point clouds segmented from free-breathing MRI.</p>
 <p>Images and contours adapted from <a href="https://doi.org/10.5281/zenodo.10639392" target="_blank" rel="noreferrer">Schilling, Uecker &amp; Unterberg-Buchwald (2024)</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
-<p id="runtime">On an NVIDIA RTX 4080, PI-RBF took <strong>59 s at rest</strong> and <strong>65 s during exercise</strong>. Times include image processing, point-cloud generation, mechanics, circulation and saving the solution.</p>
+<p id="runtime">On an NVIDIA RTX 4080, PI-RBF took <strong>59 s at rest</strong> and <strong>65 s during exercise</strong> from MRI preprocessing to the saved solution. The inverse solve, including setup and circulation, took 47 s and 55 s, respectively.</p>
 <p>PI-RBF estimates pressure, activation and wall mechanics using assumed material properties and fiber orientations. The strain curve shows the wall median. Stress is locally averaged for display. Isolated peaks remain unreliable. Each scan uses its own reference at 84% of the beat.</p>
 <details id="fit"><summary>Volume fit and segmentation</summary>
 <p>Curves show fitted volumes. Circles show segmentations. Blue denotes rest and orange denotes exercise.</p>
@@ -215,13 +312,15 @@ const slices=pair[0].slices.filter(x=>pair[1].slices.includes(x)),initialSlice=s
 const cutSet=pair[0].cuts,initialCut=cutSet.findIndex(c=>c.z===pair[0].defaultZ);
 const defaultAz=-.35,defaultTilt=.30;
 let showPlane=true,view=0,az=defaultAz,tilt=defaultTilt,frame=9,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cutAt=initialCut,sliceAt=initialSlice,pace=0,last=0,drag=null,dirty=true,dpr=1,showDots=true;
+let cutAt=initialCut,sliceAt=initialSlice,pace=0,last=0,drag=null,dirty=true,dpr=1;
+let expanded=false,compareField=0;
+const fieldIndex=ch=>expanded?compareField:ch;
 const durations=[4,2,1,8];
 $('fitText').textContent='Exercise contours imply stroke volumes of about 77 mL for the LV and 40 mL for the RV. The closed-loop model fits a common stroke volume of '+(Math.max(...pair[1].volume.map(v=>v[0]))-Math.min(...pair[1].volume.map(v=>v[0]))).toFixed(1)+' mL. Pressure and stress lack independent measurements.';
 $('maps').innerHTML='<div class="roster"><div></div>'+labels.map((s,i)=>'<div class="'+(i>1?'extra':'')+'">'+s+'</div>').join('')+'</div>'+
  pair.map((d,i)=>'<div class="row" id="scan'+i+'" style="--c:'+colors[i]+'">'+
- '<div class="tag"><h2>'+names[i]+'</h2><b>'+d.bpm+' bpm</b><small class="elapsed"></small></div>'+
- '<div class="study"><div class="mobileTitle">'+labels[0]+'</div><img class="mri" hidden alt=""><canvas class="photo" title="Toggle segmentation points"></canvas></div>'+
+ '<div class="tag"><h2>'+names[i]+'</h2><b>'+d.bpm+' bpm</b></div>'+
+ '<div class="study"><div class="mobileTitle">'+labels[0]+'</div><img class="mri" hidden alt=""><canvas class="photo" role="img" aria-label="MRI with segmentation contours"></canvas></div>'+
  scales.map((s,k)=>'<div class="cell'+(k?' extra':'')+'" tabindex="0" title="Drag to rotate both hearts"><div class="mobileTitle">'+labels[k+1]+s+'</div></div>').join('')+
  '<canvas class="world" aria-hidden="true"></canvas></div>').join('')+
  '<div class="scales"><div></div><div></div>'+scales.map((s,k)=>'<div class="'+(k?'extra':'')+'">'+s+'</div>').join('')+'</div>';
@@ -452,7 +551,7 @@ function gpuRenderer(gl){
   gl.uniform3fv(loc['palette[0]'],palette);
   areas.forEach(([x,y,w,h,s],ch)=>{
    gl.viewport(x,world.height-y-h,w,h);
-   gl.uniform1i(loc.channel,ch);gl.uniform2f(loc.scale,s*2/w,s*2/h);
+   gl.uniform1i(loc.channel,fieldIndex(ch));gl.uniform2f(loc.scale,s*2/w,s*2/h);
    gl.drawElements(gl.TRIANGLES,G.tri.length,gl.UNSIGNED_SHORT,0);
   });
   if(!on)return;
@@ -466,7 +565,7 @@ function gpuRenderer(gl){
   gl.uniform3fv(dl.center,c);gl.uniform3fv(dl.rightward,u);gl.uniform3fv(dl.downward,v);
   gl.uniform1f(dl.halfFov,half);
   for(const [ch,[x,y,w,h,s]] of areas.entries()){
-   gl.uniform1i(dl.enhanced,ch===0?1:0);
+   gl.uniform1i(dl.enhanced,fieldIndex(ch)===0?1:0);
    gl.viewport(x,world.height-y-h,w,h);gl.uniform2f(dl.scale,s*2/w,s*2/h);
    // Edge-on: display the projected center line instead of a degenerate pair of triangles.
    if(Math.abs(m[5])*data.fov*s<1.25*dpr){
@@ -581,7 +680,7 @@ function cpuRenderer(){
   areas.forEach(([x,y,w,h,scale],ch)=>{
    const dw=W*scale/s,dh=H*scale/s;
    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.translate(x+w/2,y+h/2);
-   ctx.drawImage(tile,0,ch*H,W,H,-dw/2,-dh/2,dw,dh);
+   ctx.drawImage(tile,0,fieldIndex(ch)*H,W,H,-dw/2,-dh/2,dw,dh);
    if(plane){
     const [c,u,v]=plane;
     ctx.beginPath();
@@ -608,7 +707,7 @@ function setImage(){
  ctx.clearRect(0,0,size,size);
  if(!imageReady()||k<0)return;
  ctx.drawImage(cine,k%5*n,Math.floor(k/5)*n,n,n,0,0,size,size);
- if(showDots)data.dots[slice][k].forEach((pts,mask)=>{
+ data.dots[slice][k].forEach((pts,mask)=>{
   const color=['#ff9977','#74baff','#4de2bf'][mask];
   for(let i=0;i<pts.length;i+=2){
    const x=pts[i]*size/(2*n),y=pts[i+1]*size/(2*n),r=Math.max(size*.0067,1.1*dpr);
@@ -617,7 +716,7 @@ function setImage(){
  });
 }
 
-cine.addEventListener("load",setImage);
+cine.addEventListener("load",()=>{setImage();dirty=true});
 function camera(){
  const m=matrix(),a=Math.abs(m[6]),b=Math.abs(m[5]);
  let w=55+11*Math.max(0,a-.18),h=49+18*Math.max(0,b-.22);
@@ -633,12 +732,15 @@ function camera(){
 
  function resize(){
   const r=el.getBoundingClientRect(),px=x=>Math.round(x*dpr);
-  world.width=px(r.width);world.height=px(r.height);
+  if(world.width!==px(r.width))world.width=px(r.width);
+  if(world.height!==px(r.height))world.height=px(r.height);
   const a=$('study').getBoundingClientRect(),side=Math.floor(Math.min(a.width,a.height));
-  photoCanvas.width=photoCanvas.height=px(side);photoCanvas.style.width=photoCanvas.style.height=side+'px';setImage();
-  areas=spots.filter(e=>e.offsetWidth).map(e=>{const b=e.getBoundingClientRect();return [px(b.left-r.left),px(b.top-r.top),px(b.width),px(b.height),1]});
+  if(side&&(photoCanvas.height!==px(side)||photoCanvas.style.width!==side+'px')){
+   photoCanvas.width=photoCanvas.height=px(side);
+   photoCanvas.style.width=photoCanvas.style.height=side+'px';setImage();
+  }
+  areas=spots.filter(e=>e.offsetWidth&&getComputedStyle(e).visibility==='visible').map(e=>{const b=e.getBoundingClientRect();return [px(b.left-r.left),px(b.top-r.top),px(b.width),px(b.height),1]});
  }
- photoCanvas.onclick=()=>document.getElementById('dots').click();
  function choose(){
   slice=data.slices.indexOf(slices[sliceAt]);cine.src=data.atlas[slice];stepIndex=-1;dirty=true;
  }
@@ -649,7 +751,6 @@ function camera(){
  function draw(scale){
   const i=Math.floor(frame),j=(i+1)%count,s=Math.round(frame)%count;
   if(s!==stepIndex){stepIndex=s;setImage()}
-  $('elapsed').textContent=Math.round(data.period*frame/count*1000)+' ms';
   cutIndex=cutAt;areas.forEach(a=>a[4]=scale);sample(i,j);render(i,j,frame-i)
  }
  return {resize,draw,choose,setImage,zoom};
@@ -767,27 +868,38 @@ function render(){
 }
 let visible=true;
 function tick(t){
- if(visible&&!document.hidden){
+ if((visible||expanded)&&!document.hidden){
   if(playing&&last){frame=(frame+(t-last)*count/(durations[pace]*1000))%count;dirty=true;}
   if(dirty)render();
   last=t;
  }
  requestAnimationFrame(tick);
 }
+function setSlider(id,value,max,label){
+ const slider=$(id);
+ slider.max=max;slider.value=value;slider.setAttribute('aria-valuetext',label);
+ slider.style.setProperty('--t',100*value/max+'%');
+}
 function sliceTo(q){
  sliceAt=clamp(q,0,slices.length-1);$('back').disabled=!sliceAt;$('next').disabled=sliceAt===slices.length-1;
- $('sz').textContent='Slice '+slices[sliceAt];scans.forEach(s=>s.choose());
+ $('sz').textContent='Slice '+slices[sliceAt];setSlider('sliceRange',sliceAt,slices.length-1,$('sz').textContent);scans.forEach(s=>s.choose());
 }
 function clipTo(q){
  cutAt=clamp(q,0,cutSet.length-1);
- $('cut').setAttribute('aria-pressed',!view);
- $('less').disabled=!!view||!cutAt;$('more').disabled=!!view||cutAt===cutSet.length-1;
+ $('whole').setAttribute('aria-pressed',!!view);$('section').setAttribute('aria-pressed',!view);
+ $('cut').querySelector('span').textContent=view?'Whole heart':'Cross-section';
+ $('depth').disabled=!!view;
  const mm=cutSet[cutAt].z-pair[0].defaultZ;
- $('offset').textContent=view?'Off':(mm>0?'+':'')+mm+' mm';dirty=true;
+ $('offset').textContent=view?'Off':(mm>0?'+':'')+mm+' mm';
+ setSlider('depth',cutAt,cutSet.length-1,$('offset').textContent);dirty=true;
+}
+function showSections(open){
+ $('sectionMenu').hidden=!open;
+ $('cut').setAttribute('aria-expanded',open);
 }
 function reset(){
  az=defaultAz;tilt=defaultTilt;view=0;showPlane=true;$('plane').setAttribute('aria-pressed',true);
- showDots=true;$('dots').setAttribute('aria-pressed',true);clipTo(initialCut);sliceTo(initialSlice);dirty=true;
+ clipTo(initialCut);sliceTo(initialSlice);dirty=true;
 }
 $('run').onclick=()=>play(!playing);
 $('speed').onclick=()=>{pace=(pace+1)%durations.length;$('speed').textContent=durations[pace]+' s / beat'};
@@ -795,9 +907,49 @@ $('clock').oninput=e=>seek(+e.target.value/4);
 $('clock').onpointerdown=()=>play(false);
 $('back').onclick=()=>sliceTo(sliceAt-1);$('next').onclick=()=>sliceTo(sliceAt+1);
 $('plane').onclick=()=>{showPlane=!showPlane;$('plane').setAttribute('aria-pressed',showPlane);dirty=true};
-$('dots').onclick=()=>{showDots=!showDots;$('dots').setAttribute('aria-pressed',showDots);scans.forEach(s=>s.setImage())};
-$('cut').onclick=()=>{view=1-view;clipTo(cutAt)};
-$('less').onclick=()=>clipTo(cutAt-1);$('more').onclick=()=>clipTo(cutAt+1);
+$('sliceRange').oninput=e=>sliceTo(+e.target.value);
+$('cut').onclick=()=>showSections($('sectionMenu').hidden);
+$('whole').onclick=()=>{view=1;clipTo(cutAt)};
+$('section').onclick=()=>{view=0;clipTo(cutAt)};
+$('depth').oninput=e=>clipTo(+e.target.value);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.section-tools'))showSections(false)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.section-tools'))showSections(false)});
+
+// Move the running viewer, keeping the current beat, rotation and slice in sync.
+const host=window.frameElement?.closest('#cine'),main=document.querySelector('main');
+function selectField(i){
+ compareField=i;
+ [...$('fields').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('legend').innerHTML='<span>'+labels[i+1]+'</span>'+scales[i];
+ dirty=true;
+}
+[...$('fields').children].forEach((b,i)=>b.onclick=()=>selectField(i));
+$('expand').onclick=()=>{
+ showSections(false);
+ expanded=true;
+ main.style.height=main.getBoundingClientRect().height+'px';
+ if(host){
+  host.style.setProperty('--flow-height',host.getBoundingClientRect().height+'px');
+  host.classList.add('has-comparison');
+ }
+ $('plots').hidden=true;
+ selectField(document.body.classList.contains('fields')?1:0);
+ $('large').append($('viewer'));$('large').showModal();
+ $('collapse').focus({preventScroll:true});
+ redraw();
+};
+function closeComparison(){
+ showSections(false);
+ $('large').close();
+ expanded=false;
+ main.append($('viewer'));main.style.height='';
+ if(host){host.classList.remove('has-comparison');host.style.removeProperty('--flow-height')}
+ $('plots').hidden=document.body.classList.contains('fields');
+ $('expand').focus({preventScroll:true});redraw();
+}
+$('collapse').onclick=closeComparison;
+$('large').oncancel=e=>{e.preventDefault();closeComparison()};
+$('large').onclick=e=>{if(e.target===$('large'))closeComparison()};
 $('hemo').onclick=()=>tab(false);$('tissues').onclick=()=>tab(true);$('reset').onclick=reset;
 let resume=false;
 $('about').onclick=()=>{resume=playing;play(false);$('notes').showModal();drawFit()};
@@ -815,6 +967,8 @@ for(const el of document.querySelectorAll('.cell')){
 }
 document.onkeydown=e=>{
  if($('notes').open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape'&&!$('sectionMenu').hidden){e.preventDefault();showSections(false);$('cut').focus();return}
+ if(e.target.matches('#sliceRange,#depth'))return;
  if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play(!playing)}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(e.key==='ArrowRight'?Math.floor(frame+.00001)+1:Math.ceil(frame-.00001)-1)}
 };
@@ -823,6 +977,7 @@ if(self!==top){
  const content=document.querySelector('main');
  let lastHeight=-1;
  function sizeFrame(){
+  if(expanded)return;
   const h=innerWidth<=900?Math.ceil(content.getBoundingClientRect().height)+2:0;
   if(h!==lastHeight){parent.postMessage({figureHeight:h},'*');lastHeight=h}
  }
