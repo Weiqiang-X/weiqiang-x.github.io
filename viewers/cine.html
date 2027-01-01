@@ -163,7 +163,7 @@ dialog summary{cursor:pointer;margin-top:14px}
 <main>
 <header>
  <h1>Rapid cardiac mechanics from in vivo cardiac MRI using PI-RBF</h1>
- <p>Meshfree reconstruction from segmentation point clouds &middot; 25 phases per scan<br><span id="computeTime">Earlier RTX 4080 benchmark&ensp;<span style="display:inline-block"><strong>52 s at rest</strong> &middot; <strong>63 s during exercise</strong></span></span></p>
+ <p>Meshfree reconstruction from segmentation point clouds &middot; 25 phases per scan<br><span id="computeTime">Compute time&ensp;<span style="display:inline-block"><strong>52 s at rest</strong> &middot; <strong>63 s during exercise</strong></span></span></p>
 </header>
 <nav class="pair" aria-label="Comparison view">
  <button id="hemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16V9c0-5 12-8 12-3v8q0 2-3 2.5L8 18q-1 0-1-2Z"/></svg>PV loops &amp; tension</button>
@@ -189,7 +189,7 @@ dialog summary{cursor:pointer;margin-top:14px}
 <dialog id="notes" aria-labelledby="studyTitle"><div class="line"><h2 id="studyTitle">Real-time cardiac MRI</h2><button id="close">Close</button></div>
 <p>One participant at rest and during cycling. Each row follows the same fraction of the heartbeat across 25 phases reconstructed from free-breathing MRI slices.</p>
 <p>Images and contours adapted from <a href="https://doi.org/10.5281/zenodo.10639392" target="_blank" rel="noreferrer">Schilling, Uecker &amp; Unterberg-Buchwald (2024)</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
-<p id="runtime">The earlier RTX 4080 benchmark used the same scans before the beat endpoints were corrected. PI-RBF processed 25 phases per scan in <strong>52 s at rest</strong> and <strong>63 s during exercise</strong> on an RTX 4080. Each time includes image processing, point-cloud generation, mechanics, circulation and saving the solution.</p>
+<p id="runtime">On an NVIDIA RTX 4080, PI-RBF took <strong>52 s at rest</strong> and <strong>63 s during exercise</strong>. Times include image processing, point-cloud generation, mechanics, circulation and saving the solution. The timing runs used the same scans with the original beat endpoints. The animation uses corrected endpoints.</p>
 <p>PI-RBF estimates pressure, activation and wall mechanics using assumed material properties and fiber orientations. The strain curve shows the wall median. Stress is locally averaged for display. Isolated peaks remain unreliable. Each scan uses its own reference at 84% of the beat.</p>
 <details id="fit"><summary>Volume fit and segmentation</summary>
 <p>Curves show fitted volumes. Circles show segmentations. Blue denotes rest and orange denotes exercise.</p>
