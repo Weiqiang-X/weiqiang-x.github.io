@@ -154,7 +154,7 @@ dialog summary{cursor:pointer;margin-top:14px}
 <main>
 <header>
  <h1>Rapid cardiac mechanics from in vivo cardiac MRI using PI-RBF</h1>
- <p>PI-RBF works directly with MRI segmentation points, without a volumetric mesh.</p>
+ <p>PI-RBF works directly with MRI segmentation points, without a volumetric mesh. An earlier RTX 4080 benchmark took <strong>115 s for 50 phases</strong>.</p>
 </header>
 <nav class="pair" aria-label="Comparison view">
  <button id="hemo" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16V9c0-5 12-8 12-3v8q0 2-3 2.5L8 18q-1 0-1-2Z"/></svg>PV loops &amp; tension</button>
@@ -180,7 +180,7 @@ dialog summary{cursor:pointer;margin-top:14px}
 <dialog id="notes" aria-labelledby="studyTitle"><div class="line"><h2 id="studyTitle">Real-time cardiac MRI</h2><button id="close">Close</button></div>
 <p>One participant at rest and during cycling. Each row follows the same fraction of the heartbeat across 25 phases reconstructed from free-breathing MRI slices.</p>
 <p>Images and contours adapted from <a href="https://doi.org/10.5281/zenodo.10639392" target="_blank" rel="noreferrer">Schilling, Uecker &amp; Unterberg-Buchwald (2024)</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
-<p><strong id="total"></strong> <span id="runtime"></span></p>
+<p id="earlierBenchmark">The earlier RTX 4080 benchmark used the same scans before the beat endpoints were corrected. PI-RBF took <strong>115 s</strong> for 25 phases per scan (<strong>52 s at rest</strong> and <strong>63 s during exercise</strong>). Timing includes image processing, point-cloud generation, mechanics, circulation and saving the solution.</p>
 <p>PI-RBF estimates pressure, activation and wall mechanics using assumed material properties and fiber orientations. The strain curve shows the wall median. Stress is locally averaged for display. Isolated peaks remain unreliable. Each scan uses its own reference at 84% of the beat.</p>
 <details id="fit"><summary>Volume fit and segmentation</summary>
 <p>Curves show fitted volumes. Circles show segmentations. Blue denotes rest and orange denotes exercise.</p>
@@ -208,11 +208,6 @@ const defaultAz=-.35,defaultTilt=.30;
 let showPlane=true,view=0,az=defaultAz,tilt=defaultTilt,frame=9,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cutAt=initialCut,sliceAt=initialSlice,pace=0,last=0,drag=null,dirty=true,dpr=1,showDots=true;
 const durations=[4,2,1,8];
-if(pair.every(d=>Number.isFinite(d.total))){
-const sum=Math.round(pair[0].total+pair[1].total);
-$('total').textContent=sum+' s';
-$('runtime').textContent='on '+pair[0].device+' for 50 phases ('+Math.round(pair[0].total)+' s at rest and '+Math.round(pair[1].total)+' s during exercise), including image processing, mechanics and circulation.';
-}else $('total').parentElement.remove();
 $('fitText').textContent='Exercise contours imply stroke volumes of about 77 mL for the LV and 40 mL for the RV. The closed-loop model fits a common stroke volume of '+(Math.max(...pair[1].volume.map(v=>v[0]))-Math.min(...pair[1].volume.map(v=>v[0]))).toFixed(1)+' mL. Pressure and stress lack independent measurements.';
 $('maps').innerHTML='<div class="roster"><div></div>'+labels.map((s,i)=>'<div class="'+(i>1?'extra':'')+'">'+s+'</div>').join('')+'</div>'+
  pair.map((d,i)=>'<div class="row" id="scan'+i+'" style="--c:'+colors[i]+'">'+
